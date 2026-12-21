@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated introduction</title>
+<script>
+  /* Match the site's light/dark theme before painting, and follow it when it changes. */
+  (function () {
+    var root = document.documentElement, site = null;
+    try { if (parent !== window) site = parent.document.documentElement; } catch (e) {}
+    if (!site) return;
+    var sync = function () { root.dataset.theme = site.dataset.theme || "light"; };
+    sync();
+    new MutationObserver(sync).observe(site, { attributes: true, attributeFilter: ["data-theme"] });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Instrument+Serif:ital@1&family=Space+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="hero.css">
+<style>
+  /* Site font and colours: an iframe can't inherit them, so keep these in step with main.css */
+  @font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  :root { --bg:#FDFDFD; --ink:#2B2B2B; --fill:#2B2B2B; --on-fill:#FFFFFF; --focus:#3F52C4; color-scheme: light; }
+  [data-theme="dark"] { --bg:#181818; --ink:#EFEFEF; --fill:#EFEFEF; --on-fill:#2B2B2B; --focus:#A6B5FF; color-scheme: dark; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Schibsted Grotesk', system-ui, sans-serif; }
+
+  /* Fit the iframe. Its height is set by .hero-frame in main.css, so the art scales to that height. */
+  .hero { padding: 16px clamp(24px, 6vw, 48px); }
+  .hero__art { width: min(100%, calc((100vh - 32px) * 1300 / 920)); }
+  @media (max-width: 743px) {
+    .hero__art { width: min(100%, calc((100vh - 32px) * 350 / 354)); }
+  }
+  /* No pause button in the hero. To bring it back, delete this line and add about 48px to .hero-frame's height in main.css. */
+  .hero__pause { display: none; }
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-label="Introduction">
+  <div class="hero__art">
+    <!-- The intro text is the hidden <h1> on the home page itself (src/index.njk). -->
+    <img class="hero__note" src="assets/intro.svg" alt="" width="701" height="487">
+
+    <img class="hero__globe" src="assets/globe.svg" alt="" width="206" height="186">
+    <img class="hero__globe hero__line hero__line--light" src="assets/hello-line.svg" alt="" width="206" height="186">
+    <img class="hero__globe hero__line hero__line--dark" src="assets/hello-line-dark.svg" alt="" width="206" height="186">
+
+    <span class="hello" aria-hidden="true">
+      <span class="hello__word" style="--i:0; font-family:'Schibsted Grotesk', sans-serif; font-weight:700; --s:1">Hello!</span>
+      <span class="hello__word" style="--i:1; font-family:'Fraunces', serif; font-weight:600; font-style:italic; --s:1.05">Hello!</span>
+      <span class="hello__word" style="--i:2; font-family:'Space Mono', monospace; font-weight:700; --s:.92">Hello!</span>
+      <span class="hello__word" style="--i:3; font-family:'Caveat', cursive; font-weight:700; --s:1.35">Hello!</span>
+      <span class="hello__word" style="--i:4; font-family:'Bungee', sans-serif; font-weight:400; --s:.9">Hello!</span>
+      <span class="hello__word" style="--i:5; font-family:'Instrument Serif', serif; font-weight:400; font-style:italic; --s:1.25">Hello!</span>
+    </span>
+
+    <!-- Tablet and desktop: the hand is a button. Hover, focus or tap plays it. -->
+    <button type="button" class="hand" aria-pressed="false"
+      aria-label="Play the writing hand and go to the next section: move pixel, draw, brainstorm, plan, dataviz, type, think" data-next>
+      <img class="hand__img" src="assets/hand.png" alt="" width="414" height="405">
+      <span class="hand__w" aria-hidden="true" style="--x:63.74%; --y:42.39%; --r:-20deg; --dx:-21.08cqw; --dy:1.38cqw;  --d:0s">move pixel</span>
+      <span class="hand__w" aria-hidden="true" style="--x:83.88%; --y:43.97%; --r:-25deg; --dx:-29.54cqw; --dy:.92cqw;  --d:.42s">brainstorm</span>
+      <span class="hand__w" aria-hidden="true" style="--x:94.87%; --y:51.9%;  --r:-12deg; --dx:-34.15cqw; --dy:-1.38cqw; --d:.84s">plan</span>
+      <span class="hand__w" aria-hidden="true" style="--x:68.13%; --y:59.3%;  --r:20deg;  --dx:-22.92cqw; --dy:-3.54cqw; --d:1.26s">draw</span>
+      <span class="hand__w" aria-hidden="true" style="--x:82.42%; --y:66.7%;  --r:-35deg; --dx:-28.92cqw; --dy:-5.69cqw; --d:1.68s">think</span>
+      <span class="hand__w" aria-hidden="true" style="--x:72.53%; --y:80.18%; --r:-15deg; --dx:-24.77cqw; --dy:-9.62cqw; --d:2.1s">dataviz</span>
+      <span class="hand__w" aria-hidden="true" style="--x:45.97%; --y:91.54%; --r:22deg;  --dx:-13.62cqw; --dy:-12.92cqw; --d:2.52s">type</span>
+    </button>
+
+    <!-- Phones: a still hand, no animation. Tapping it goes to the next section. -->
+    <button type="button" class="hand-still" aria-label="Go to the next section" data-next><img src="assets/hand.png" alt="" width="414" height="405"></button>
+  </div>
+
+  <button type="button" class="hero__pause" aria-pressed="false">Pause motion</button>
+</section>
+</main>
+<script src="hero.js"></script>
+<script>
+  /* Clicking the hand scrolls the home page to what comes after the hero:
+     the network, or the stack when that view is showing. */
+  document.querySelectorAll("[data-next]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var next = null;
+      try {
+        if (parent !== window) {
+          var page = parent.document, network = page.querySelector("[data-network]");
+          next = network && !network.hidden ? network : page.querySelector("[data-stack]");
+        }
+      } catch (e) {}
+      if (!next) return;
+      var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      next.setAttribute("tabindex", "-1"); // so keyboard and screen reader users carry on from here
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+    });
+  });
+</script>
+</body>
+</html>

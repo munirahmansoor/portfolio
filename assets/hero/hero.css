@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Animated hero
+   - Colours come from the site tokens; fallbacks are the light theme.
+   - Dark mode: put data-theme="dark" on <html> (or any ancestor).
+   - Phones (under 744px): bigger note, still hand, no word spray.
+   ========================================================================== */
+
+.hero {
+  --hero-ink: var(--ink, #2B2B2B);
+  --hero-fill: var(--fill, #2B2B2B);
+  --hero-on-fill: var(--on-fill, #FFFFFF);
+  --hero-focus: var(--focus, #3F52C4);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Space around the hero: the hero block is about 60–70% of a desktop screen. */
+  padding-block: clamp(32px, 7vh, 72px);
+  padding-inline: clamp(20px, 3.2vw, 40px);
+  box-sizing: border-box;
+}
+
+[data-theme="dark"] .hero {
+  --hero-ink: var(--ink, #EFEFEF);
+  --hero-fill: var(--fill, #EFEFEF);
+  --hero-on-fill: var(--on-fill, #2B2B2B);
+  --hero-focus: var(--focus, #A6B5FF);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- The composition: everything is placed in % of this box -------------- */
+.hero__art {
+  position: relative;
+  width: min(82%, 700px, 72vh);
+  aspect-ratio: 1300 / 880;
+  container-type: inline-size;
+}
+
+.hero__art img { display: block; height: auto; }
+
+.hero__note  { position: absolute; left: 10.8%; top: 13.6%; width: 71%; }
+.hero__globe { position: absolute; left: 0;     top: 2.5%;  width: 20.9%; }
+
+/* Globe size: scale(.8) is 80%. The shift keeps the dotted line ending on Southeast Asia. */
+.hero__globe:not(.hero__line) { transform-origin: 0 0; transform: translate(2.5%, 10.9%) scale(.8); }
+
+/* The dotted line from the globe: a dark and a light copy, swapped by theme */
+.hero__art .hero__line--dark { display: none; }
+[data-theme="dark"] .hero__art .hero__line--light { display: none; }
+[data-theme="dark"] .hero__art .hero__line--dark { display: block; }
+
+/* --- "Hello!" pill: six fonts, one every 1.8s ------------------------------ */
+.hello {
+  position: absolute;
+  left: 20.6%;
+  top: 4.7%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: clamp(28px, 3.8cqw, 50px);
+  min-width: clamp(64px, 9cqw, 120px);
+  padding: 0 clamp(10px, 1.5cqw, 20px);
+  border-radius: 6px;
+  background: var(--hero-fill);
+  color: var(--hero-on-fill);
+  overflow: hidden;
+}
+
+.hello__word {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  line-height: 1;
+  font-size: clamp(15px, calc(2.3cqw * var(--s, 1)), calc(30px * var(--s, 1)));
+  opacity: 0;
+  animation: hello-swap 10.8s cubic-bezier(.22, 1, .36, 1) infinite;
+  animation-delay: calc(var(--i) * 1.8s);
+}
+.hello__word:first-child { opacity: 1; }
+
+@keyframes hello-swap {
+  0%     { transform: translateY(80%);  opacity: 0; }
+  2.6%   { transform: none;             opacity: 1; }
+  14.2%  { transform: none;             opacity: 1; }
+  16.67% { transform: translateY(-80%); opacity: 0; }
+  100%   { transform: translateY(-80%); opacity: 0; }
+}
+
+/* --- The writing hand ------------------------------------------------------ */
+.hand {
+  position: absolute;
+  left: 58%;
+  top: 57%;
+  width: 42%;
+  height: 43%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hand:focus-visible {
+  outline: 3px solid var(--hero-focus);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.hand__img {
+  position: absolute;
+  left: 3.85%;
+  top: 7.51%;
+  width: 70.51%;
+  transform-origin: 72% 76%; /* the wrist */
+}
+
+.hand__w {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  white-space: nowrap;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: max(12px, 1.6cqw);
+  line-height: 1;
+  font-weight: 600;
+  color: var(--hero-ink);
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--r));
+  pointer-events: none;
+}
+
+/* Plays on hover, keyboard focus, or when tapped on (.is-on) */
+.hand:hover .hand__img,
+.hand:focus-visible .hand__img,
+.hand.is-on .hand__img {
+  animation: scribble .55s ease-in-out infinite alternate;
+}
+.hand:hover .hand__w,
+.hand:focus-visible .hand__w,
+.hand.is-on .hand__w {
+  animation: spray 2.94s cubic-bezier(.34, 1.56, .64, 1) infinite;
+  animation-delay: var(--d);
+}
+
+@keyframes scribble {
+  0%   { transform: rotate(-2.5deg) translate(0, 0); }
+  35%  { transform: rotate(1.5deg)  translate(-1.2%, .8%); }
+  70%  { transform: rotate(-1deg)   translate(.8%, -.6%); }
+  100% { transform: rotate(3deg)    translate(-.6%, 1%); }
+}
+
+/* Each word jumps out of the pencil tip, settles at its tilt, then fades up */
+@keyframes spray {
+  0%   { opacity: 0;  transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(0deg) scale(.3); }
+  18%  { opacity: 1;  transform: translate(-50%, calc(-50% - .8cqw)) rotate(var(--r)) scale(1.08); }
+  28%  { opacity: 1;  transform: translate(-50%, -50%) rotate(var(--r)) scale(1); }
+  64%  { opacity: .9; transform: translate(-50%, -50%) rotate(var(--r)) scale(1); }
+  100% { opacity: 0;  transform: translate(-50%, calc(-50% - 1.2cqw)) rotate(var(--r)) scale(1); }
+}
+
+.hero__art .hand-still { display: none; }
+.hand-still img { width: 100%; }
+.hand-still:focus-visible { outline: 3px solid var(--hero-focus); outline-offset: -3px; border-radius: 6px; }
+
+/* --- Pause motion ---------------------------------------------------------- */
+.hero__pause {
+  align-self: flex-start;
+  min-height: 32px;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hero-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.hero__pause:focus-visible { outline: 3px solid var(--hero-focus); outline-offset: 3px; }
+
+.hero.is-paused .hello__word,
+.hero.is-paused .hand__img,
+.hero.is-paused .hand__w {
+  animation-play-state: paused !important;
+}
+
+/* --- Phones: bigger note, still hand --------------------------------------- */
+@media (max-width: 743px) {
+  .hero { padding-block: 14px 24px; }
+
+  .hero__art   { width: 100%; aspect-ratio: 350 / 335; }
+  .hero__note  { left: 0;    top: 16.1%; width: 100%; }
+  .hero__globe { left: -2%;  top: 0;     width: 22%; }
+  .hello       { left: 19.7%; top: 1.6%; }
+
+  .hand { display: none; }
+  .hero__art .hand-still {
+    display: block;
+    position: absolute;
+    left: 68%;
+    top: 70.7%;
+    width: 34%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* --- Reduced motion: everything still, words shown in place ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hello__word { animation: none; }
+  .hello__word:not(:first-child) { visibility: hidden; }
+  .hand:hover .hand__img,
+  .hand:focus-visible .hand__img,
+  .hand.is-on .hand__img { animation: none; }
+  .hand:hover .hand__w,
+  .hand:focus-visible .hand__w,
+  .hand.is-on .hand__w { animation: none; opacity: 1; }
+  .hero__pause { display: none; }
+}
