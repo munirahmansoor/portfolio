@@ -38,7 +38,7 @@
   // sections or "next" pages they went through. `depth` is how many history steps away that
   // page is; 0 means they arrived from outside the site, so Close follows its link to the list page.
   const close = document.querySelector("[data-close]");
-  const isDetail = (path) => /^\/((projects|dataviz|writings)\/[^/]+|about\/)/.test(path);
+  const isDetail = (path) => /^(?:\/[^/]+)?\/((projects|dataviz|writings)\/[^/]+|about\/)/.test(path);
   const plainClick = (e) => !e.defaultPrevented && e.button === 0 && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
   const saveDepth = () => history.replaceState({ ...history.state, depth }, "");
   let passed = 0;

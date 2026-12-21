@@ -5,6 +5,8 @@
    `network: { x, y, tablet_x, tablet_y }` in its front matter to place it by hand;
    items without coordinates are placed automatically around their group. */
 (function () {
+  const here = document.currentScript.src; // paths start from this file, so they work in a sub-folder too
+  const asset = (path) => new URL(path, here).pathname;
   const section = document.querySelector("[data-network]");
   const stack = document.querySelector("[data-stack]");
   const toggle = document.querySelector("[data-view-toggle]");
@@ -102,8 +104,8 @@
   TYPES.forEach((t) => { t.line = addLine(true); });
   items.forEach((it) => { it.line = addLine(true); });
 
-  const me = el("a", "net-me", svgShape(blob(11)) + `<img class="logo-light" src="/assets/img/logo/munirah.svg" alt="About Munirah" width="88" height="29"><img class="logo-dark" src="/assets/img/logo/munirah-dark.svg" alt="About Munirah" width="88" height="29">`);
-  me.href = "/about/";
+  const me = el("a", "net-me", svgShape(blob(11)) + `<img class="logo-light" src="${asset("../img/logo/munirah.svg")}" alt="About Munirah" width="88" height="29"><img class="logo-dark" src="${asset("../img/logo/munirah-dark.svg")}" alt="About Munirah" width="88" height="29">`);
+  me.href = asset("../../about/");
   me.style.color = "var(--ac)";
   stage.appendChild(me);
 
