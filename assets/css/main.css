@@ -44,7 +44,7 @@
 :root {
   --bg: #FDFDFD; --card: #F0EEE6; --sf: #EEEEEE; --sf2: #E3E3E3;
   --ink: #2B2B2B; --mu: #616161; --line: #D3D3D3; --dot: #8C8C8C;
-  --ac: #505050; --on-ac: #FFFFFF; --hot: #C8401B; --red: #D0271D; --hint: #737373; --focus: #3F52C4;
+  --ac: #505050; --on-ac: #FFFFFF; --hot: #1b2fc8; --red: #1d32d0; --hint: #737373; --focus: #c4b03f;
   --fill: #2B2B2B; --on-fill: #FFFFFF; --bar: #2B2B2B; --on-bar: #FFFFFF;
   --veil: rgba(253, 253, 253, 0.78);
   --shadow: 0 1px 2px rgba(43, 43, 43, .12), 0 4px 10px rgba(43, 43, 43, .22);
@@ -57,7 +57,7 @@
 [data-theme="dark"] {
   --bg: #181818; --card: #2E2E2E; --sf: #282828; --sf2: #3B3B3B;
   --ink: #EFEFEF; --mu: #B7B7B7; --line: #4B4B4B; --dot: #828282;
-  --ac: #BEBEBE; --on-ac: #1B1B1B; --hot: #FF936F; --red: #FF5A4D; --hint: #9A9A9A; --focus: #A6B5FF;
+  --ac: #BEBEBE; --on-ac: #1B1B1B; --hot: #6fa6ff; --red: #4d77ff; --hint: #9A9A9A; --focus: #feffa6;
   --fill: #EFEFEF; --on-fill: #2B2B2B; --bar: #3C3C3C; --on-bar: #FFFFFF;
   --veil: rgba(24, 24, 24, 0.82);
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 16px rgba(0, 0, 0, .4);
@@ -96,10 +96,10 @@ main:focus, .network:focus, .stack:focus { outline: none; }
 [data-theme="dark"] .theme-toggle .i-moon { display: block; }
 
 /* The bar fixed to the bottom of the screen */
-.dock { position: fixed; z-index: 10; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: var(--card); color: var(--ink); box-shadow: var(--shadow); white-space: nowrap; }
+.dock { position: fixed; z-index: 10; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: var(--shadow); white-space: nowrap; }
 .dock-views { display: flex; gap: 4px; }
 .dock-views[hidden] { display: none; }
-.dock-item { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: none; font-size: 14px; line-height: 1; cursor: pointer; }
+.dock-item { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: none; font-size: 14px; line-height: 1; cursor: pointer; }
 .dock-about { font-family: var(--script-font); font-size: var(--script-size); }
 .dock-item:hover { color: var(--hot); }
 .dock-item[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); }
@@ -212,7 +212,6 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration: underline; te
 .net-hint span { margin-top: -7px; }
 @media (max-width: 1299px) { .net-hint { margin-top: -37px; gap: 5px; } .net-hint svg { width: 28px; height: 21px; } } /* shorter line, so the text clears the next node */
 @media (max-width: 1139px) { .network, .home .network { margin-top: -14px; } } /* tablets: room for the instruction under the hero */
-.net-hint.is-done { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 .net-card { position: absolute; z-index: 6; width: 280px; padding: 12px; border-radius: 6px; background: var(--card); box-shadow: var(--shadow); }
 .net-card[hidden] { display: none; }
 .net-card .pics { display: grid; gap: 3px; overflow: hidden; border-radius: 6px; }
@@ -220,7 +219,7 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration: underline; te
 .net-card .title { display: block; padding-top: 12px; font-size: 18px; line-height: 1.25; font-weight: 500; letter-spacing: -.01em; }
 .net-card .sub { display: flex; gap: 8px; margin-top: 6px; font-size: 15px; }
 .net-card .cta { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; border-radius: 6px; background: var(--ac); color: var(--on-ac); font-weight: 600; font-size: 16px; }
-.net-card .photo { height: 165px; padding: 12px; border-radius: 6px; background: var(--sf); display: flex; align-items: flex-end; font-size: 14px; color: var(--mu); }
+.net-card .hello { padding: 4px; font-size: 16px; line-height: 1.5; }
 
 /* Hand-drawn line textures (masks tile along each connection) */
 .net-line.rl{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='6' viewBox='0 0 60 6'%3E%3Cpath d='M0.00 1.22 L1.50 0.94 L3.00 1.74 L4.50 0.82 L6.00 1.56 L7.50 1.29 L9.00 0.79 L10.50 1.51 L12.00 0.76 L13.50 1.39 L15.00 0.81 L16.50 0.85 L18.00 1.38 L19.50 2.02 L21.00 0.90 L22.50 1.06 L24.00 1.70 L25.50 2.22 L27.00 1.62 L28.50 1.33 L30.00 2.26 L31.50 0.77 L33.00 2.07 L34.50 1.16 L36.00 0.93 L37.50 0.89 L39.00 1.19 L40.50 2.01 L42.00 0.99 L43.50 1.63 L45.00 1.72 L46.50 1.30 L48.00 1.58 L49.50 0.80 L51.00 0.80 L52.50 1.03 L54.00 1.79 L55.50 1.38 L57.00 1.20 L58.50 1.64 L60.00 1.22 L60.00 4.18 L58.50 3.97 L57.00 4.44 L55.50 3.74 L54.00 4.77 L52.50 4.32 L51.00 4.16 L49.50 5.02 L48.00 5.29 L46.50 4.74 L45.00 4.82 L43.50 3.80 L42.00 4.76 L40.50 4.46 L39.00 5.21 L37.50 5.04 L36.00 4.43 L34.50 4.63 L33.00 4.65 L31.50 4.81 L30.00 4.20 L28.50 5.10 L27.00 4.62 L25.50 4.92 L24.00 4.77 L22.50 3.76 L21.00 4.48 L19.50 3.94 L18.00 4.91 L16.50 4.37 L15.00 3.89 L13.50 5.27 L12.00 4.16 L10.50 4.87 L9.00 5.10 L7.50 4.54 L6.00 4.62 L4.50 4.09 L3.00 4.82 L1.50 4.97 L0.00 4.18Z' fill='black'/%3E%3C/svg%3E") 0 50%/60px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='6' viewBox='0 0 60 6'%3E%3Cpath d='M0.00 1.22 L1.50 0.94 L3.00 1.74 L4.50 0.82 L6.00 1.56 L7.50 1.29 L9.00 0.79 L10.50 1.51 L12.00 0.76 L13.50 1.39 L15.00 0.81 L16.50 0.85 L18.00 1.38 L19.50 2.02 L21.00 0.90 L22.50 1.06 L24.00 1.70 L25.50 2.22 L27.00 1.62 L28.50 1.33 L30.00 2.26 L31.50 0.77 L33.00 2.07 L34.50 1.16 L36.00 0.93 L37.50 0.89 L39.00 1.19 L40.50 2.01 L42.00 0.99 L43.50 1.63 L45.00 1.72 L46.50 1.30 L48.00 1.58 L49.50 0.80 L51.00 0.80 L52.50 1.03 L54.00 1.79 L55.50 1.38 L57.00 1.20 L58.50 1.64 L60.00 1.22 L60.00 4.18 L58.50 3.97 L57.00 4.44 L55.50 3.74 L54.00 4.77 L52.50 4.32 L51.00 4.16 L49.50 5.02 L48.00 5.29 L46.50 4.74 L45.00 4.82 L43.50 3.80 L42.00 4.76 L40.50 4.46 L39.00 5.21 L37.50 5.04 L36.00 4.43 L34.50 4.63 L33.00 4.65 L31.50 4.81 L30.00 4.20 L28.50 5.10 L27.00 4.62 L25.50 4.92 L24.00 4.77 L22.50 3.76 L21.00 4.48 L19.50 3.94 L18.00 4.91 L16.50 4.37 L15.00 3.89 L13.50 5.27 L12.00 4.16 L10.50 4.87 L9.00 5.10 L7.50 4.54 L6.00 4.62 L4.50 4.09 L3.00 4.82 L1.50 4.97 L0.00 4.18Z' fill='black'/%3E%3C/svg%3E") 0 50%/60px 100% repeat-x}
@@ -273,7 +272,7 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration: underline; te
 .detail-bar { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 16px; padding: 20px var(--pad); pointer-events: none; }
 .detail-bar > * { pointer-events: auto; }
 .detail-actions { display: flex; gap: 10px; margin-left: auto; }
-.detail-actions .theme-toggle { width: 36px; height: 36px; margin-top: 4px; background: none; border: 1.5px solid var(--line); color: var(--mu); }
+.detail-actions .theme-toggle { width: 36px; height: 36px; margin-top: 4px; background: none; color: var(--mu); }
 .lb-close { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 44px; height: 44px; border-radius: 6px; background: var(--sf); color: var(--ink); font-weight: 600; }
 .lb-close:hover { background: var(--sf2); color: var(--ink); }
 .lb-word { display: none; }

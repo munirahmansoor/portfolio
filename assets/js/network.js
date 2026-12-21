@@ -267,11 +267,10 @@
   const CTA = ["Open project", "Open chart", "Read article"];
   function showCard(key, anchor) {
     over = key;
-    hint.classList.add("is-done");
     let html = "", x, y, r, h;
     if (key === "me") {
-      html = `<div class="photo">[Your photo]</div><span class="title">Hello!</span>`;
-      [x, y] = [parseFloat(me.style.left), parseFloat(me.style.top)]; r = 22; h = 230;
+      html = `<p class="hello">Hello! This is a network diagram showing clusters of selected works I have been a part of, most of them done collaboratively within a team. Click on each node to learn more.</p>`;
+      [x, y] = [parseFloat(me.style.left), parseFloat(me.style.top)]; r = 22;
     } else if (key[0] === "g" || key[0] === "t") {
       const isType = key[0] === "t", n = +key[1];
       const list = items.filter((it) => (isType ? it.kind === n : it.g === n));
@@ -292,6 +291,7 @@
     }
     card.innerHTML = html;
     card.hidden = false;
+    h = h || card.offsetHeight; // the text-only card is as tall as its text
     card.style.left = px(x < W / 2 ? x + r + 16 : x - r - 16 - 280);
     card.style.top = px(Math.max(12, Math.min(H - h - 12, y - h / 2)));
     render();

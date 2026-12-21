@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects · Munirah Mansoor</title>
 <meta name="description" content="Munirah is a visual storyteller who turns complex information into clear, engaging stories and experiences through design, data, and dialogue.">
-<link rel="preload" href="/portfolio/assets/fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="stylesheet" href="/portfolio/assets/css/main.css">
-<link rel="icon" href="/portfolio/assets/img/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/assets/img/logo/favicon.svg" type="image/svg+xml">
 <script>
   /* Set the colour theme before the page paints, to avoid a flash. */
   (function () { try { var t = localStorage.getItem("theme"); } catch (e) {} if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = t; })();
@@ -18,16 +18,16 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="dock" aria-label="Main">
-  <a class="dock-item dock-about" href="/portfolio/about/">About</a>
+  <a class="dock-item dock-about" href="/about/">About</a>
   
   <div class="dock-views">
-    <a class="dock-item" href="/portfolio/?view=network">Network view</a>
-    <a class="dock-item" href="/portfolio/?view=stack">Stack view</a>
+    <a class="dock-item" href="/?view=network">Network view</a>
+    <a class="dock-item" href="/?view=stack">Index view</a>
   </div>
   
-  <button type="button" class="icon-btn theme-toggle" data-theme-toggle="" aria-label="Switch to dark mode">
-  <svg class="i-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16.5 12A7 7 0 0 1 8 3.5A7 7 0 1 0 16.5 12Z"></path></svg>
-  <svg class="i-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="3.5" fill="currentColor"></circle><path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.6 3.6L5 5M15 15L16.4 16.4M3.6 16.4L5 15M15 5L16.4 3.6"></path></svg>
+  <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+  <svg class="i-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16.5 12A7 7 0 0 1 8 3.5A7 7 0 1 0 16.5 12Z"/></svg>
+  <svg class="i-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="3.5" fill="currentColor"/><path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.6 3.6L5 5M15 15L16.4 16.4M3.6 16.4L5 15M15 5L16.4 3.6"/></svg>
 </button>
 
 </nav>
@@ -35,110 +35,110 @@
 <main id="main" tabindex="-1">
 <section class="page-head wrap">
   <h1>Projects</h1>
-  <div class="chips" role="group" aria-label="Filter by type" data-filter="" hidden="">
+  <div class="chips" role="group" aria-label="Filter by type" data-filter hidden>
     <button type="button" aria-pressed="true" data-filter-value="">All</button>
     <button type="button" aria-pressed="false" data-filter-value="Stories">Stories</button><button type="button" aria-pressed="false" data-filter-value="Campaigns">Campaigns</button><button type="button" aria-pressed="false" data-filter-value="Installations">Installations</button><button type="button" aria-pressed="false" data-filter-value="Engagements">Engagements</button>
   </div>
 </section>
 <section class="wrap" aria-label="All projects">
-  <ul class="card-grid card-grid--3" role="list" data-filter-list="">
+  <ul class="card-grid card-grid--3" role="list" data-filter-list>
     <li class="card" data-type="Stories">
-  <a href="/portfolio/projects/asian-names/">
-    <img src="/portfolio/assets/img/covers/names.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/asian-names/">
+    <img src="/assets/img/covers/names.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Making the case for Asian names</span>
   </a>
   <p class="card-meta">Stories · web story</p>
 </li>
 <li class="card" data-type="Stories">
-  <a href="/portfolio/projects/malay-dishes/">
-    <img src="/portfolio/assets/img/covers/dishes.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/malay-dishes/">
+    <img src="/assets/img/covers/dishes.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Unpacking Malay dishes in Singapore</span>
   </a>
   <p class="card-meta">Stories · [web story]</p>
 </li>
 <li class="card" data-type="Campaigns">
-  <a href="/portfolio/projects/notes-from-the-equator/">
-    <img src="/portfolio/assets/img/covers/equator.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/notes-from-the-equator/">
+    <img src="/assets/img/covers/equator.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Notes from the equator newsletter</span>
   </a>
   <p class="card-meta">Campaigns · [web story]</p>
 </li>
 <li class="card" data-type="Installations">
-  <a href="/portfolio/projects/nickel-and-palm-oil/">
-    <img src="/portfolio/assets/img/covers/nickel.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/nickel-and-palm-oil/">
+    <img src="/assets/img/covers/nickel.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Visualising Indonesia’s nickel and palm oil</span>
   </a>
   <p class="card-meta">Installations · [web story]</p>
 </li>
 
     <li class="card" data-type="Stories">
-  <a href="/portfolio/projects/public-housing-affordability/">
-    <img src="/portfolio/assets/img/covers/housing.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/public-housing-affordability/">
+    <img src="/assets/img/covers/housing.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Visualising the story of public housing affordability</span>
   </a>
   <p class="card-meta">Stories · [web story]</p>
 </li>
 <li class="card" data-type="Stories">
-  <a href="/portfolio/projects/coal-phase-out-asean/">
-    <img src="/portfolio/assets/img/covers/coal.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/coal-phase-out-asean/">
+    <img src="/assets/img/covers/coal.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Charting coal phase-out in ASEAN</span>
   </a>
   <p class="card-meta">Stories · [web story]</p>
 </li>
 <li class="card" data-type="Campaigns">
-  <a href="/portfolio/projects/equal-dreams/">
-    <img src="/portfolio/assets/img/covers/equal.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/equal-dreams/">
+    <img src="/assets/img/covers/equal.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Understanding Equal Dreams’ advocacy for Accessibility</span>
   </a>
   <p class="card-meta">Campaigns · [web story]</p>
 </li>
 <li class="card" data-type="Campaigns">
-  <a href="/portfolio/projects/malay-heritage-centre/">
-    <img src="/portfolio/assets/img/covers/songket.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/malay-heritage-centre/">
+    <img src="/assets/img/covers/songket.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Datafying culture: Malay Heritage Centre social media campaigns</span>
   </a>
   <p class="card-meta">Campaigns · [web story]</p>
 </li>
 <li class="card" data-type="Installations">
-  <a href="/portfolio/projects/the-hidden-green/">
-    <img src="/portfolio/assets/img/covers/hidden.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/the-hidden-green/">
+    <img src="/assets/img/covers/hidden.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Presenting the Hidden Green</span>
   </a>
   <p class="card-meta">Installations · [web story]</p>
 </li>
 <li class="card" data-type="Installations">
-  <a href="/portfolio/projects/urban-desire-path/">
-    <img src="/portfolio/assets/img/covers/desire.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/urban-desire-path/">
+    <img src="/assets/img/covers/desire.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Tracing Singapore’s urban desire path</span>
   </a>
   <p class="card-meta">Installations · [web story]</p>
 </li>
 <li class="card" data-type="Engagements">
-  <a href="/portfolio/projects/mapping-stories-of-home/">
-    <img src="/portfolio/assets/img/covers/homes.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/mapping-stories-of-home/">
+    <img src="/assets/img/covers/homes.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Mapping stories of home</span>
   </a>
   <p class="card-meta">Engagements · [web story]</p>
 </li>
 <li class="card" data-type="Engagements">
-  <a href="/portfolio/projects/civic-engagement-bedok/">
-    <img src="/portfolio/assets/img/covers/bedok.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/civic-engagement-bedok/">
+    <img src="/assets/img/covers/bedok.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Civic engagement in Bedok</span>
   </a>
   <p class="card-meta">Engagements · [web story]</p>
 </li>
 <li class="card" data-type="Engagements">
-  <a href="/portfolio/projects/data-storytelling-workshop/">
-    <img src="/portfolio/assets/img/covers/workshop.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <a href="/projects/data-storytelling-workshop/">
+    <img src="/assets/img/covers/workshop.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card-title">Data storytelling workshop</span>
   </a>
   <p class="card-meta">Engagements · [web story]</p>
 </li>
 
   </ul>
-  <p class="status" role="status" data-filter-status=""></p>
+  <p class="status" role="status" data-filter-status></p>
 </section>
-<div class="wrap"><p class="note">If you want to see highlighted datavizes I've worked on before or my articles, return to <a href="/portfolio/">home</a>.</p></div>
+<div class="wrap"><p class="note">If you want to see highlighted datavizes I've worked on before or my articles, return to <a href="/">home</a>.</p></div>
 
 </main>
 <footer class="site-footer wrap" id="contact">
@@ -151,15 +151,15 @@
 <dialog class="dialog" id="ai-disclaimer" aria-labelledby="ai-title">
   <div class="dialog-head">
     <h2 id="ai-title">Transparency disclaimer</h2>
-    <button type="button" class="icon-btn" data-dialog-close="" aria-label="Close" autofocus="">
-      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4L16 16M16 4L4 16"></path></svg>
+    <button type="button" class="icon-btn" data-dialog-close aria-label="Close" autofocus>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4L16 16M16 4L4 16"/></svg>
     </button>
   </div>
   <p>I have used Claude AI in helping me to prototype this website’s wireframes, using both prompts and my Figma sketches to help me produce the wireframe designs. The website was also shipped to a code editor with Claude.</p><p>However, none of the projects in this portfolio uses Artificial Intelligence unless explicitly stated when small parts of the copy was grammatically corrected with AI assistance. All designs, illustrations, and copywriting (edited by wonderful editors I’ve worked with) are crafted by humans.</p><p>You may view <a href="#how-i-built-this">link here</a> to see how I used Claude to build this website. Thank you! Please reach out to me if there’s any clarifications needed.</p>
 </dialog>
 
 
-<script src="/portfolio/assets/js/site.js" defer=""></script>
-<script src="/portfolio/assets/js/filter.js" defer=""></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/filter.js" defer></script>
 </body>
 </html>
