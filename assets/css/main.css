@@ -43,7 +43,7 @@
 
 :root {
   --bg: #FDFDFD; --card: #F0EEE6; --sf: #EEEEEE; --sf2: #E3E3E3;
-  --ink: #2B2B2B; --mu: #616161; --line: #D3D3D3; --dot: #8C8C8C;
+  --ink: #2B2B2B; --mu: #616161; --line: #D3D3D3; --dot: #8C8C8C; --net: #555555;
   --ac: #505050; --on-ac: #FFFFFF; --hot: #1b2fc8; --red: #1d32d0; --hint: #737373; --focus: #c4b03f;
   --fill: #2B2B2B; --on-fill: #FFFFFF; --bar: #2B2B2B; --on-bar: #FFFFFF;
   --veil: rgba(253, 253, 253, 0.78);
@@ -56,7 +56,7 @@
 }
 [data-theme="dark"] {
   --bg: #181818; --card: #2E2E2E; --sf: #282828; --sf2: #3B3B3B;
-  --ink: #EFEFEF; --mu: #B7B7B7; --line: #4B4B4B; --dot: #828282;
+  --ink: #EFEFEF; --mu: #B7B7B7; --line: #4B4B4B; --dot: #828282; --net: #ABABAB;
   --ac: #BEBEBE; --on-ac: #1B1B1B; --hot: #6fa6ff; --red: #4d77ff; --hint: #9A9A9A; --focus: #feffa6;
   --fill: #EFEFEF; --on-fill: #2B2B2B; --bar: #3C3C3C; --on-bar: #FFFFFF;
   --veil: rgba(24, 24, 24, 0.82);
@@ -178,14 +178,14 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration: underline; te
 .network[hidden], .stack[hidden] { display: none; }
 
 .net-stage { position: relative; overflow: hidden; }
-.net-line { position: absolute; transform-origin: 0 50%; background: var(--dot); pointer-events: none; }
+.net-line { position: absolute; transform-origin: 0 50%; background: var(--net); /* --net: the network lines' colour */ pointer-events: none; }
 .net-line.is-hot { background: var(--hot); }
 .net-node, .net-hub { position: absolute; transform: translate(-50%, -50%); }
 .mv { transition: left .45s var(--ease), top .45s var(--ease), width .45s var(--ease), opacity .2s, transform .45s var(--ease); }
 .net-node { display: block; z-index: 2; }
 .net-node .icon { display: block; position: absolute; inset: 8px; color: var(--ac); transition: transform .45s var(--ease), opacity .2s, color .15s; }
 .net-node .icon svg { display: block; overflow: visible; }
-.net-node .lbl, .net-hub .lbl { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 5px; text-align: center; font-size: 14px; line-height: 18px; font-weight: 500; width: 138px; transition: opacity .2s; pointer-events: none; }
+.net-node .lbl, .net-hub .lbl { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 5px; text-align: center; font-family: var(--font); font-size: 14px; line-height: 18px; font-weight: 500; width: 138px; transition: opacity .2s; pointer-events: none; }
 .net-node .lbl span, .net-hub .lbl { background: var(--bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 4px; border-radius: 6px; }
 .net-node .lbl { margin-top: -2px; }
 .net-node.is-hot { z-index: 5; }
@@ -203,9 +203,9 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration: underline; te
 .net-hub .lbl { width: auto; white-space: nowrap; margin-top: -2px; font-size: 16px; font-weight: 600; color: var(--ink); }
 .net-hub.is-type .lbl { font-size: 15px; }
 .net-hub.is-hidden { opacity: 0; pointer-events: none; }
-.net-me { position: absolute; z-index: 3; display: flex; align-items: center; transform: translate(-14px, -50%); color: var(--ink); }
-.net-me svg { flex: none; opacity: .7; }
-.net-me img { width: 88px; height: 29px; margin-left: 8px; }
+.net-me { position: absolute; z-index: 3; display: flex; align-items: center; transform: translate(-26.5px, -50%); color: var(--ink); } /* the portrait is centred where the lines meet */
+.net-me .me-face { flex: none; width: 64px; height: auto; transition: transform .35s var(--ease); } /* turns towards the mouse (network.js) */
+.net-me img:not(.me-face) { width: 88px; height: 29px; margin-left: 6px; }
 /* The instruction beside a node: a curved line, then the text */
 .net-hint { position: absolute; z-index: 4; display: flex; align-items: flex-start; gap: 7px; margin: -46px 0 0 3px; font-size: 14px; line-height: 18px; white-space: nowrap; color: var(--hint); pointer-events: none; }
 .net-hint svg { flex: none; }
@@ -222,7 +222,7 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration: underline; te
 .net-card .hello { padding: 4px; font-size: 16px; line-height: 1.5; }
 
 /* Hand-drawn line textures (masks tile along each connection) */
-.net-line.rl{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='6' viewBox='0 0 60 6'%3E%3Cpath d='M0.00 1.22 L1.50 0.94 L3.00 1.74 L4.50 0.82 L6.00 1.56 L7.50 1.29 L9.00 0.79 L10.50 1.51 L12.00 0.76 L13.50 1.39 L15.00 0.81 L16.50 0.85 L18.00 1.38 L19.50 2.02 L21.00 0.90 L22.50 1.06 L24.00 1.70 L25.50 2.22 L27.00 1.62 L28.50 1.33 L30.00 2.26 L31.50 0.77 L33.00 2.07 L34.50 1.16 L36.00 0.93 L37.50 0.89 L39.00 1.19 L40.50 2.01 L42.00 0.99 L43.50 1.63 L45.00 1.72 L46.50 1.30 L48.00 1.58 L49.50 0.80 L51.00 0.80 L52.50 1.03 L54.00 1.79 L55.50 1.38 L57.00 1.20 L58.50 1.64 L60.00 1.22 L60.00 4.18 L58.50 3.97 L57.00 4.44 L55.50 3.74 L54.00 4.77 L52.50 4.32 L51.00 4.16 L49.50 5.02 L48.00 5.29 L46.50 4.74 L45.00 4.82 L43.50 3.80 L42.00 4.76 L40.50 4.46 L39.00 5.21 L37.50 5.04 L36.00 4.43 L34.50 4.63 L33.00 4.65 L31.50 4.81 L30.00 4.20 L28.50 5.10 L27.00 4.62 L25.50 4.92 L24.00 4.77 L22.50 3.76 L21.00 4.48 L19.50 3.94 L18.00 4.91 L16.50 4.37 L15.00 3.89 L13.50 5.27 L12.00 4.16 L10.50 4.87 L9.00 5.10 L7.50 4.54 L6.00 4.62 L4.50 4.09 L3.00 4.82 L1.50 4.97 L0.00 4.18Z' fill='black'/%3E%3C/svg%3E") 0 50%/60px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='6' viewBox='0 0 60 6'%3E%3Cpath d='M0.00 1.22 L1.50 0.94 L3.00 1.74 L4.50 0.82 L6.00 1.56 L7.50 1.29 L9.00 0.79 L10.50 1.51 L12.00 0.76 L13.50 1.39 L15.00 0.81 L16.50 0.85 L18.00 1.38 L19.50 2.02 L21.00 0.90 L22.50 1.06 L24.00 1.70 L25.50 2.22 L27.00 1.62 L28.50 1.33 L30.00 2.26 L31.50 0.77 L33.00 2.07 L34.50 1.16 L36.00 0.93 L37.50 0.89 L39.00 1.19 L40.50 2.01 L42.00 0.99 L43.50 1.63 L45.00 1.72 L46.50 1.30 L48.00 1.58 L49.50 0.80 L51.00 0.80 L52.50 1.03 L54.00 1.79 L55.50 1.38 L57.00 1.20 L58.50 1.64 L60.00 1.22 L60.00 4.18 L58.50 3.97 L57.00 4.44 L55.50 3.74 L54.00 4.77 L52.50 4.32 L51.00 4.16 L49.50 5.02 L48.00 5.29 L46.50 4.74 L45.00 4.82 L43.50 3.80 L42.00 4.76 L40.50 4.46 L39.00 5.21 L37.50 5.04 L36.00 4.43 L34.50 4.63 L33.00 4.65 L31.50 4.81 L30.00 4.20 L28.50 5.10 L27.00 4.62 L25.50 4.92 L24.00 4.77 L22.50 3.76 L21.00 4.48 L19.50 3.94 L18.00 4.91 L16.50 4.37 L15.00 3.89 L13.50 5.27 L12.00 4.16 L10.50 4.87 L9.00 5.10 L7.50 4.54 L6.00 4.62 L4.50 4.09 L3.00 4.82 L1.50 4.97 L0.00 4.18Z' fill='black'/%3E%3C/svg%3E") 0 50%/60px 100% repeat-x}
+.net-line.rl{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='6' viewBox='0 0 60 6'%3E%3Cpath d='M0.00 1.22 L1.50 0.94 L3.00 1.74 L4.50 0.82 L6.00 1.56 L7.50 1.29 L9.00 0.79 L10.50 1.51 L12.00 0.76 L13.50 1.39 L15.00 0.81 L16.50 0.85 L18.00 1.38 L19.50 2.02 L21.00 0.90 L22.50 1.06 L24.00 1.70 L25.50 2.22 L27.00 1.62 L28.50 1.33 L30.00 2.26 L31.50 0.77 L33.00 2.07 L34.50 1.16 L36.00 0.93 L37.50 0.89 L39.00 1.19 L40.50 2.01 L42.00 0.99 L43.50 1.63 L45.00 1.72 L46.50 1.30 L48.00 1.58 L49.50 0.80 L51.00 0.80 L52.50 1.03 L54.00 1.79 L55.50 1.38 L57.00 1.20 L58.50 1.64 L60.00 1.22 L60.00 4.18 L58.50 3.97 L57.00 4.44 L55.50 3.74 L54.00 4.77 L52.50 4.32 L51.00 4.16 L49.50 5.02 L48.00 5.29 L46.50 4.74 L45.00 4.82 L43.50 3.80 L42.00 4.76 L40.50 4.46 L39.00 5.21 L37.50 5.04 L36.00 4.43 L34.50 4.63 L33.00 4.65 L31.50 4.81 L30.00 4.20 L28.50 5.10 L27.00 4.62 L25.50 4.92 L24.00 4.77 L22.50 3.76 L21.00 4.48 L19.50 3.94 L18.00 4.91 L16.50 4.37 L15.00 3.89 L13.50 5.27 L12.00 4.16 L10.50 4.87 L9.00 5.10 L7.50 4.54 L6.00 4.62 L4.50 4.09 L3.00 4.82 L1.50 4.97 L0.00 4.18Z' fill='black'/%3E%3C/svg%3E") 0 50%/auto 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='6' viewBox='0 0 60 6'%3E%3Cpath d='M0.00 1.22 L1.50 0.94 L3.00 1.74 L4.50 0.82 L6.00 1.56 L7.50 1.29 L9.00 0.79 L10.50 1.51 L12.00 0.76 L13.50 1.39 L15.00 0.81 L16.50 0.85 L18.00 1.38 L19.50 2.02 L21.00 0.90 L22.50 1.06 L24.00 1.70 L25.50 2.22 L27.00 1.62 L28.50 1.33 L30.00 2.26 L31.50 0.77 L33.00 2.07 L34.50 1.16 L36.00 0.93 L37.50 0.89 L39.00 1.19 L40.50 2.01 L42.00 0.99 L43.50 1.63 L45.00 1.72 L46.50 1.30 L48.00 1.58 L49.50 0.80 L51.00 0.80 L52.50 1.03 L54.00 1.79 L55.50 1.38 L57.00 1.20 L58.50 1.64 L60.00 1.22 L60.00 4.18 L58.50 3.97 L57.00 4.44 L55.50 3.74 L54.00 4.77 L52.50 4.32 L51.00 4.16 L49.50 5.02 L48.00 5.29 L46.50 4.74 L45.00 4.82 L43.50 3.80 L42.00 4.76 L40.50 4.46 L39.00 5.21 L37.50 5.04 L36.00 4.43 L34.50 4.63 L33.00 4.65 L31.50 4.81 L30.00 4.20 L28.50 5.10 L27.00 4.62 L25.50 4.92 L24.00 4.77 L22.50 3.76 L21.00 4.48 L19.50 3.94 L18.00 4.91 L16.50 4.37 L15.00 3.89 L13.50 5.27 L12.00 4.16 L10.50 4.87 L9.00 5.10 L7.50 4.54 L6.00 4.62 L4.50 4.09 L3.00 4.82 L1.50 4.97 L0.00 4.18Z' fill='black'/%3E%3C/svg%3E") 0 50%/auto 100% repeat-x}
 .net-line.rd{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='6' viewBox='0 0 40 6'%3E%3Cpath d='M7.06 2.78 L7.02 3.76 L6.25 4.06 L5.64 4.87 L4.25 4.34 L2.86 4.56 L2.18 3.73 L1.26 3.46 L1.50 2.92 L1.19 2.38 L1.94 1.97 L3.18 1.45 L4.25 1.17 L5.46 2.02 L6.24 2.04 L6.94 2.21ZM16.70 2.76 L16.90 3.64 L16.62 3.69 L15.75 4.05 L14.95 4.92 L14.10 3.80 L13.47 4.11 L13.18 3.68 L12.67 3.03 L13.31 2.70 L13.10 1.67 L14.14 2.05 L14.95 1.15 L15.71 1.65 L16.79 1.94 L17.25 2.53ZM30.26 2.72 L29.89 3.61 L29.55 4.29 L28.12 4.68 L26.40 4.07 L24.98 4.73 L23.33 4.14 L22.43 3.53 L21.99 3.15 L22.72 2.71 L23.69 2.03 L24.91 1.96 L26.40 1.57 L27.80 1.46 L28.98 2.02 L30.24 2.51Z' fill='black'/%3E%3C/svg%3E") 0 50%/40px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='6' viewBox='0 0 40 6'%3E%3Cpath d='M7.06 2.78 L7.02 3.76 L6.25 4.06 L5.64 4.87 L4.25 4.34 L2.86 4.56 L2.18 3.73 L1.26 3.46 L1.50 2.92 L1.19 2.38 L1.94 1.97 L3.18 1.45 L4.25 1.17 L5.46 2.02 L6.24 2.04 L6.94 2.21ZM16.70 2.76 L16.90 3.64 L16.62 3.69 L15.75 4.05 L14.95 4.92 L14.10 3.80 L13.47 4.11 L13.18 3.68 L12.67 3.03 L13.31 2.70 L13.10 1.67 L14.14 2.05 L14.95 1.15 L15.71 1.65 L16.79 1.94 L17.25 2.53ZM30.26 2.72 L29.89 3.61 L29.55 4.29 L28.12 4.68 L26.40 4.07 L24.98 4.73 L23.33 4.14 L22.43 3.53 L21.99 3.15 L22.72 2.71 L23.69 2.03 L24.91 1.96 L26.40 1.57 L27.80 1.46 L28.98 2.02 L30.24 2.51Z' fill='black'/%3E%3C/svg%3E") 0 50%/40px 100% repeat-x}
 
 /* 6. Home: stack view --------------------------------------------------------- */
@@ -303,6 +303,7 @@ html:has(.book-dialog[open]) { overflow: hidden; } /* the page behind stays stil
 /* Awards and talks, grouped by year: the year on the left, then name, organisation (gray) and project (handwriting). */
 .book-yr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 11px; font-size: 13px; line-height: 1.6; }
 .book-yr + .book-yr { margin-top: 22px; }
+.book-tools { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.6; } /* Tools I use: tool, then what for in gray */
 .book-yr ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .book-yr-label { font-variant-numeric: tabular-nums; }
 .book-name a:hover { color: var(--hot); text-decoration: underline; text-underline-offset: 3px; }

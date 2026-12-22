@@ -104,11 +104,26 @@
   TYPES.forEach((t) => { t.line = addLine(true); });
   items.forEach((it) => { it.line = addLine(true); });
 
-  const me = el("a", "net-me", svgShape(blob(11)) + `<img class="logo-light" src="${asset("../img/logo/munirah.svg")}" alt="About Munirah" width="88" height="29"><img class="logo-dark" src="${asset("../img/logo/munirah-dark.svg")}" alt="About Munirah" width="88" height="29">`);
+  const me = el("a", "net-me", `<img class="me-face" src="${asset("../img/logo/me.png")}" alt="" width="53" height="50">` + `<img class="logo-light" src="${asset("../img/logo/munirah.svg")}" alt="About Munirah" width="88" height="29"><img class="logo-dark" src="${asset("../img/logo/munirah-dark.svg")}" alt="About Munirah" width="88" height="29">`);
   me.href = asset("../../about/");
   me.dataset.aboutOpen = ""; // opens the About pop-up (site.js)
   me.style.color = "var(--ac)";
   stage.appendChild(me);
+
+  // The portrait looks towards the mouse: it turns to face left or right, and tilts up or down (up to 40°).
+  const face = me.querySelector(".me-face");
+  let lookAt = null;
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || section.hidden) return;
+    if (!lookAt) requestAnimationFrame(() => {
+      const r = face.getBoundingClientRect(), dx = lookAt[0] - (r.left + r.width / 2), dy = lookAt[1] - (r.top + r.height / 2);
+      lookAt = null;
+      if (Math.hypot(dx, dy) < 20) return; // still when the mouse is on the portrait itself
+      const right = dx > 0, tilt = Math.max(-40, Math.min(40, Math.atan2(dy, Math.abs(dx)) * 180 / Math.PI));
+      face.style.transform = `rotate(${(right ? tilt : -tilt).toFixed(1)}deg) scaleX(${right ? -1 : 1})`;
+    });
+    lookAt = [e.clientX, e.clientY];
+  }, { passive: true });
 
   const makeNode = (it) => {
     const a = el("a", "net-node mv", `<span class="icon">${svgShape(itemShape(it.g, it.i))}</span><span class="lbl"><span>${esc(it.label)}</span></span>`);
@@ -202,7 +217,7 @@
   const drift = (p, i, a) => { const [dx, dy] = dz(i, a); return [p[0] * k + dx, p[1] + dy]; };
   const toward = (x, y, hx, hy, d) => { const a = Math.atan2(y - hy, x - hx); return [hx + Math.cos(a) * d, hy + Math.sin(a) * d]; };
   const setLine = (l, x1, y1, x2, y2, hot, o) => {
-    const h = l.classList.contains("rd") ? (hot ? 7 : 5) : (hot ? 8 : 6);
+    const h = l.classList.contains("rd") ? (hot ? 5 : 4) : (hot ? 6 : 4); // line thickness: dotted, solid
     l.style.left = px(x1); l.style.top = px(y1); l.style.width = px(Math.hypot(x2 - x1, y2 - y1));
     l.style.height = h + "px"; l.style.marginTop = -h / 2 + "px";
     // Stay close to the previous angle, so a line crossing 180° doesn't spin all the way round.
