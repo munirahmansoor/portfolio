@@ -106,6 +106,7 @@
 
   const me = el("a", "net-me", svgShape(blob(11)) + `<img class="logo-light" src="${asset("../img/logo/munirah.svg")}" alt="About Munirah" width="88" height="29"><img class="logo-dark" src="${asset("../img/logo/munirah-dark.svg")}" alt="About Munirah" width="88" height="29">`);
   me.href = asset("../../about/");
+  me.dataset.aboutOpen = ""; // opens the About pop-up (site.js)
   me.style.color = "var(--ac)";
   stage.appendChild(me);
 
