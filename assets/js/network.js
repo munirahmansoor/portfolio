@@ -270,7 +270,7 @@
     over = key;
     let html = "", x, y, r, h;
     if (key === "me") {
-      html = `<p class="hello">Hello! This is a network diagram showing clusters of selected works I have been a part of, most of them done collaboratively within a team. Click on each node to learn more.</p>`;
+      html = `<p class="hello">This is a network diagram showing clusters of selected works I have been a part of, most of them done collaboratively within a team. Click on each node to learn more.</p>`;
       [x, y] = [parseFloat(me.style.left), parseFloat(me.style.top)]; r = 22;
     } else if (key[0] === "g" || key[0] === "t") {
       const isType = key[0] === "t", n = +key[1];
