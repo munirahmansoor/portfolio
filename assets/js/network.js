@@ -294,7 +294,7 @@
       const three = pics.length === 3;
       const name = isType ? TYPES[n].name : GROUPS[n].name;
       html = `<div class="pics" style="grid-template-columns:repeat(${three ? 3 : 2},minmax(0,1fr))">${pics.map((p) => `<img src="${esc(p.cover)}" alt="" style="height:${three ? 165 : 81}px">`).join("")}</div>
-        <span class="title">${esc(name)}</span><span class="sub"><span>${isType ? "Projects" : list.length + " items"}</span><span aria-hidden="true">•</span><span>${touch() ? "Tap" : "Click"} to ${open.has(key) ? "close" : "open"}</span></span>`;
+        <span class="title">${esc(name)}</span><span class="sub"><span>${isType ? "Projects" : list.length + " items"}</span></span>`;
       const src = isType ? TYPES[n] : GROUPS[n];
       [x, y] = src.xy; r = 22; h = 260;
     } else {
