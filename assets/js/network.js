@@ -104,7 +104,7 @@
   TYPES.forEach((t) => { t.line = addLine(true); });
   items.forEach((it) => { it.line = addLine(true); });
 
-  const me = el("a", "net-me", `<img class="me-face" src="${asset("../img/logo/me.png")}" alt="" width="53" height="50">` + `<img class="logo-light" src="${asset("../img/logo/munirah.svg")}" alt="About Munirah" width="88" height="29"><img class="logo-dark" src="${asset("../img/logo/munirah-dark.svg")}" alt="About Munirah" width="88" height="29">`);
+  const me = el("a", "net-me", `<img class="me-face" src="${asset("../img/logo/me.webp")}" alt="" width="53" height="50">` + `<img class="logo-light" src="${asset("../img/logo/munirah.svg")}" alt="About Munirah" width="88" height="29"><img class="logo-dark" src="${asset("../img/logo/munirah-dark.svg")}" alt="About Munirah" width="88" height="29">`);
   me.href = asset("../../about/");
   me.dataset.aboutOpen = ""; // opens the About pop-up (site.js)
   me.style.color = "var(--ac)";
