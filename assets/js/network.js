@@ -217,14 +217,16 @@
   const drift = (p, i, a) => { const [dx, dy] = dz(i, a); return [p[0] * k + dx, p[1] + dy]; };
   const toward = (x, y, hx, hy, d) => { const a = Math.atan2(y - hy, x - hx); return [hx + Math.cos(a) * d, hy + Math.sin(a) * d]; };
   const setLine = (l, x1, y1, x2, y2, hot, o) => {
-    const h = l.classList.contains("rd") ? (hot ? 5 : 4) : (hot ? 6 : 4); // line thickness: dotted, solid
+    // Line thickness: dotted 4px, 5px when highlighted; solid 4px, 6px. The line is drawn at the
+    // highlighted thickness and scaled down, so the change animates on the GPU.
+    const h = l.classList.contains("rd") ? 5 : 6, k = hot ? 1 : 4 / h;
     l.style.left = px(x1); l.style.top = px(y1); l.style.width = px(Math.hypot(x2 - x1, y2 - y1));
     l.style.height = h + "px"; l.style.marginTop = -h / 2 + "px";
     // Stay close to the previous angle, so a line crossing 180° doesn't spin all the way round.
     let a = Math.atan2(y2 - y1, x2 - x1);
     if (l.angle != null) a += Math.round((l.angle - a) / (2 * Math.PI)) * 2 * Math.PI;
     l.angle = a;
-    l.style.transform = "rotate(" + a.toFixed(4) + "rad)";
+    l.style.transform = "rotate(" + a.toFixed(4) + "rad) scaleY(" + k.toFixed(3) + ")";
     l.style.opacity = o; l.classList.toggle("is-hot", hot);
   };
   const place = (e, x, y) => { e.style.left = px(x); e.style.top = px(y); };
@@ -287,8 +289,8 @@
     if (key === "me") {
       html = `<p class="hello">This is a network diagram showing clusters of selected works I have been a part of, most of them done collaboratively within a team. Click on each node to learn more.</p>`;
       [x, y] = [parseFloat(me.style.left), parseFloat(me.style.top)]; r = 22;
-    } else if (key[0] === "g" || key[0] === "t") {
-      const isType = key[0] === "t", n = +key[1];
+    } else if (/^[gt]\d+$/.test(key)) { // a group ("g0") or project type ("t0"), never a piece whose file name starts with g or t
+      const isType = key[0] === "t", n = +key.slice(1);
       const list = items.filter((it) => (isType ? it.kind === n : it.g === n));
       const pics = list.slice(0, list.length === 3 ? 3 : 4);
       const three = pics.length === 3;

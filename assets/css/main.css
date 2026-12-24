@@ -76,6 +76,9 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* Hover changes ease in instead of switching at once. Transform and opacity run on the GPU;
+   the colour changes are short so links and buttons feel smooth too. */
+a, button, summary { transition: color .15s, background-color .15s, border-color .15s, text-decoration-color .15s, opacity .2s, transform .2s var(--ease); }
 main:focus, .network:focus, .stack:focus { outline: none; }
 .network, .stack { scroll-margin-top: 24px; } /* where the page stops after clicking the hero's hand */
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
@@ -100,7 +103,6 @@ main:focus, .network:focus, .stack:focus { outline: none; }
 .dock-views { display: flex; gap: 4px; }
 .dock-views[hidden] { display: none; }
 .dock-item { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: none; font-size: 14px; line-height: 1; cursor: pointer; }
-.dock-about { font-family: var(--script-font); font-size: var(--script-size); }
 .dock-item:hover { color: var(--hot); }
 .dock-item[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); }
 .dock .theme-toggle { border-radius: 999px; background: none; }
@@ -142,7 +144,8 @@ html:has(body:not(.detail)) { scroll-padding-bottom: 104px; }
 .card a { display: flex; flex-direction: column; gap: 14px; }
 .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--sf); }
 .card-title { font-size: 18px; line-height: 1.35; font-weight: 500; }
-.card a:hover .card-title { color: var(--hot); text-decoration: underline; text-underline-offset: 4px; }
+.card-title { text-decoration: underline transparent; text-underline-offset: 4px; transition: color .15s, text-decoration-color .15s; }
+.card a:hover .card-title { color: var(--hot); text-decoration-color: currentColor; }
 .card-meta { margin-top: 6px; font-size: 14px; color: var(--mu); }
 .card[hidden] { display: none; }
 @media (max-width: 959px) { .card-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -153,7 +156,8 @@ html:has(body:not(.detail)) { scroll-padding-bottom: 104px; }
 .leader-title { font-size: 18px; line-height: 1.35; }
 .leader-dots { flex: 1 1 24px; min-width: 24px; border-bottom: 1.5px dotted var(--line); transform: translateY(-4px); }
 .leader-meta { flex: none; font-family: var(--script-font); font-size: var(--script-size); color: var(--mu); }
-a.leader:hover .leader-title { color: var(--hot); text-decoration: underline; text-underline-offset: 4px; }
+a.leader .leader-title { text-decoration: underline transparent; text-underline-offset: 4px; transition: color .15s, text-decoration-color .15s; }
+a.leader:hover .leader-title { color: var(--hot); text-decoration-color: currentColor; }
 .leader-by { font-family: var(--script-font); font-size: var(--script-size); color: var(--mu); }
 @media (max-width: 719px) {
   .leader { flex-direction: column; gap: 2px; }
@@ -179,25 +183,27 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration: underline; te
 
 .net-stage { position: relative; overflow: hidden; }
 .net-line { position: absolute; transform-origin: 0 50%; background: var(--net); /* --net: the network lines' colour */ pointer-events: none; }
-.net-line.is-hot { background: var(--hot); }
+.net-line::after { content: ""; position: absolute; inset: 0; background: var(--hot); opacity: 0; transition: opacity .2s; } /* the highlight colour fades in */
+.net-line.is-hot::after { opacity: 1; }
 .net-node, .net-hub { position: absolute; transform: translate(-50%, -50%); }
 .mv { transition: left .45s var(--ease), top .45s var(--ease), width .45s var(--ease), opacity .2s, transform .45s var(--ease); }
 .net-node { display: block; z-index: 2; }
-.net-node .icon { display: block; position: absolute; inset: 8px; color: var(--ac); transition: transform .45s var(--ease), opacity .2s, color .15s; }
+.net-node .icon { display: block; position: absolute; inset: 8px; color: var(--ac); transition: transform .3s var(--ease), opacity .2s, color .15s; }
 .net-node .icon svg { display: block; overflow: visible; }
-.net-node .lbl, .net-hub .lbl { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 5px; text-align: center; font-family: var(--font); font-size: 14px; line-height: 18px; font-weight: 500; width: 138px; transition: opacity .2s; pointer-events: none; }
+.net-node .lbl, .net-hub .lbl { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 5px; text-align: center; font-family: var(--font); font-size: 14px; line-height: 18px; font-weight: 500; width: 138px; transition: opacity .2s, color .15s; pointer-events: none; }
 .net-node .lbl span, .net-hub .lbl { background: var(--bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 4px; border-radius: 6px; }
 .net-node .lbl { margin-top: -2px; }
 .net-node.is-hot { z-index: 5; }
 .net-node.is-hot .lbl { color: var(--hot); }
-.net-node.is-hot .icon { color: var(--red); }
+.net-node.is-hot .icon { color: var(--red); transform: scale(1.15); }
 .net-node.is-dim .icon { opacity: .5; }
 .net-node.is-hidden { pointer-events: none; }
 .net-node.is-hidden .lbl { opacity: 0; }
 .net-hub { z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ac); }
 /* Main nodes (Projects, Stories, Engagements…) turn red on hover, or when reached with the keyboard. */
-.net-hub svg { transition: color .15s; }
-@media (hover: hover) { .net-hub:hover svg { color: var(--red); } }
+.net-hub svg { transition: color .15s, transform .25s var(--ease); }
+@media (hover: hover) { .net-hub:hover svg { color: var(--red); transform: scale(1.12); } }
+.net-hub:focus-visible svg { transform: scale(1.12); }
 .net-hub:focus-visible svg { color: var(--red); }
 .net-hub svg { position: absolute; inset: 8px; overflow: visible; }
 .net-hub .lbl { width: auto; white-space: nowrap; margin-top: -2px; font-size: 16px; font-weight: 600; color: var(--ink); }
@@ -213,7 +219,8 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration: underline; te
 @media (max-width: 1299px) { .net-hint { margin-top: -37px; gap: 5px; } .net-hint svg { width: 28px; height: 21px; } } /* shorter line, so the text clears the next node */
 @media (max-width: 1139px) { .network, .home .network { margin-top: -14px; } } /* tablets: room for the instruction under the hero */
 .net-card { position: absolute; z-index: 6; width: 280px; padding: 12px; border-radius: 6px; background: var(--card); box-shadow: var(--shadow); }
-.net-card[hidden] { display: none; }
+.net-card { transition: opacity .18s, transform .22s var(--ease), visibility 0s; }
+.net-card[hidden] { display: block; visibility: hidden; opacity: 0; transform: translateY(6px) scale(.98); pointer-events: none; transition: opacity .15s, transform .15s, visibility 0s .15s; }
 .net-card .pics { display: grid; gap: 3px; overflow: hidden; border-radius: 6px; }
 .net-card .pics img { width: 100%; object-fit: cover; }
 .net-card .title { display: block; padding-top: 12px; font-size: 18px; line-height: 1.25; font-weight: 500; letter-spacing: -.01em; }
@@ -222,8 +229,8 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration: underline; te
 .net-card .hello { padding: 4px; font-size: 16px; line-height: 1.5; }
 
 /* Hand-drawn line textures (masks tile along each connection) */
-.net-line.rl{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='6' viewBox='0 0 60 6'%3E%3Cpath d='M0.00 1.22 L1.50 0.94 L3.00 1.74 L4.50 0.82 L6.00 1.56 L7.50 1.29 L9.00 0.79 L10.50 1.51 L12.00 0.76 L13.50 1.39 L15.00 0.81 L16.50 0.85 L18.00 1.38 L19.50 2.02 L21.00 0.90 L22.50 1.06 L24.00 1.70 L25.50 2.22 L27.00 1.62 L28.50 1.33 L30.00 2.26 L31.50 0.77 L33.00 2.07 L34.50 1.16 L36.00 0.93 L37.50 0.89 L39.00 1.19 L40.50 2.01 L42.00 0.99 L43.50 1.63 L45.00 1.72 L46.50 1.30 L48.00 1.58 L49.50 0.80 L51.00 0.80 L52.50 1.03 L54.00 1.79 L55.50 1.38 L57.00 1.20 L58.50 1.64 L60.00 1.22 L60.00 4.18 L58.50 3.97 L57.00 4.44 L55.50 3.74 L54.00 4.77 L52.50 4.32 L51.00 4.16 L49.50 5.02 L48.00 5.29 L46.50 4.74 L45.00 4.82 L43.50 3.80 L42.00 4.76 L40.50 4.46 L39.00 5.21 L37.50 5.04 L36.00 4.43 L34.50 4.63 L33.00 4.65 L31.50 4.81 L30.00 4.20 L28.50 5.10 L27.00 4.62 L25.50 4.92 L24.00 4.77 L22.50 3.76 L21.00 4.48 L19.50 3.94 L18.00 4.91 L16.50 4.37 L15.00 3.89 L13.50 5.27 L12.00 4.16 L10.50 4.87 L9.00 5.10 L7.50 4.54 L6.00 4.62 L4.50 4.09 L3.00 4.82 L1.50 4.97 L0.00 4.18Z' fill='black'/%3E%3C/svg%3E") 0 50%/auto 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='6' viewBox='0 0 60 6'%3E%3Cpath d='M0.00 1.22 L1.50 0.94 L3.00 1.74 L4.50 0.82 L6.00 1.56 L7.50 1.29 L9.00 0.79 L10.50 1.51 L12.00 0.76 L13.50 1.39 L15.00 0.81 L16.50 0.85 L18.00 1.38 L19.50 2.02 L21.00 0.90 L22.50 1.06 L24.00 1.70 L25.50 2.22 L27.00 1.62 L28.50 1.33 L30.00 2.26 L31.50 0.77 L33.00 2.07 L34.50 1.16 L36.00 0.93 L37.50 0.89 L39.00 1.19 L40.50 2.01 L42.00 0.99 L43.50 1.63 L45.00 1.72 L46.50 1.30 L48.00 1.58 L49.50 0.80 L51.00 0.80 L52.50 1.03 L54.00 1.79 L55.50 1.38 L57.00 1.20 L58.50 1.64 L60.00 1.22 L60.00 4.18 L58.50 3.97 L57.00 4.44 L55.50 3.74 L54.00 4.77 L52.50 4.32 L51.00 4.16 L49.50 5.02 L48.00 5.29 L46.50 4.74 L45.00 4.82 L43.50 3.80 L42.00 4.76 L40.50 4.46 L39.00 5.21 L37.50 5.04 L36.00 4.43 L34.50 4.63 L33.00 4.65 L31.50 4.81 L30.00 4.20 L28.50 5.10 L27.00 4.62 L25.50 4.92 L24.00 4.77 L22.50 3.76 L21.00 4.48 L19.50 3.94 L18.00 4.91 L16.50 4.37 L15.00 3.89 L13.50 5.27 L12.00 4.16 L10.50 4.87 L9.00 5.10 L7.50 4.54 L6.00 4.62 L4.50 4.09 L3.00 4.82 L1.50 4.97 L0.00 4.18Z' fill='black'/%3E%3C/svg%3E") 0 50%/auto 100% repeat-x}
-.net-line.rd{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='6' viewBox='0 0 40 6'%3E%3Cpath d='M7.06 2.78 L7.02 3.76 L6.25 4.06 L5.64 4.87 L4.25 4.34 L2.86 4.56 L2.18 3.73 L1.26 3.46 L1.50 2.92 L1.19 2.38 L1.94 1.97 L3.18 1.45 L4.25 1.17 L5.46 2.02 L6.24 2.04 L6.94 2.21ZM16.70 2.76 L16.90 3.64 L16.62 3.69 L15.75 4.05 L14.95 4.92 L14.10 3.80 L13.47 4.11 L13.18 3.68 L12.67 3.03 L13.31 2.70 L13.10 1.67 L14.14 2.05 L14.95 1.15 L15.71 1.65 L16.79 1.94 L17.25 2.53ZM30.26 2.72 L29.89 3.61 L29.55 4.29 L28.12 4.68 L26.40 4.07 L24.98 4.73 L23.33 4.14 L22.43 3.53 L21.99 3.15 L22.72 2.71 L23.69 2.03 L24.91 1.96 L26.40 1.57 L27.80 1.46 L28.98 2.02 L30.24 2.51Z' fill='black'/%3E%3C/svg%3E") 0 50%/40px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='6' viewBox='0 0 40 6'%3E%3Cpath d='M7.06 2.78 L7.02 3.76 L6.25 4.06 L5.64 4.87 L4.25 4.34 L2.86 4.56 L2.18 3.73 L1.26 3.46 L1.50 2.92 L1.19 2.38 L1.94 1.97 L3.18 1.45 L4.25 1.17 L5.46 2.02 L6.24 2.04 L6.94 2.21ZM16.70 2.76 L16.90 3.64 L16.62 3.69 L15.75 4.05 L14.95 4.92 L14.10 3.80 L13.47 4.11 L13.18 3.68 L12.67 3.03 L13.31 2.70 L13.10 1.67 L14.14 2.05 L14.95 1.15 L15.71 1.65 L16.79 1.94 L17.25 2.53ZM30.26 2.72 L29.89 3.61 L29.55 4.29 L28.12 4.68 L26.40 4.07 L24.98 4.73 L23.33 4.14 L22.43 3.53 L21.99 3.15 L22.72 2.71 L23.69 2.03 L24.91 1.96 L26.40 1.57 L27.80 1.46 L28.98 2.02 L30.24 2.51Z' fill='black'/%3E%3C/svg%3E") 0 50%/40px 100% repeat-x}
+.net-line.rl{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='6' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M0.00 1.22 L1.50 0.94 L3.00 1.74 L4.50 0.82 L6.00 1.56 L7.50 1.29 L9.00 0.79 L10.50 1.51 L12.00 0.76 L13.50 1.39 L15.00 0.81 L16.50 0.85 L18.00 1.38 L19.50 2.02 L21.00 0.90 L22.50 1.06 L24.00 1.70 L25.50 2.22 L27.00 1.62 L28.50 1.33 L30.00 2.26 L31.50 0.77 L33.00 2.07 L34.50 1.16 L36.00 0.93 L37.50 0.89 L39.00 1.19 L40.50 2.01 L42.00 0.99 L43.50 1.63 L45.00 1.72 L46.50 1.30 L48.00 1.58 L49.50 0.80 L51.00 0.80 L52.50 1.03 L54.00 1.79 L55.50 1.38 L57.00 1.20 L58.50 1.64 L60.00 1.22 L60.00 4.18 L58.50 3.97 L57.00 4.44 L55.50 3.74 L54.00 4.77 L52.50 4.32 L51.00 4.16 L49.50 5.02 L48.00 5.29 L46.50 4.74 L45.00 4.82 L43.50 3.80 L42.00 4.76 L40.50 4.46 L39.00 5.21 L37.50 5.04 L36.00 4.43 L34.50 4.63 L33.00 4.65 L31.50 4.81 L30.00 4.20 L28.50 5.10 L27.00 4.62 L25.50 4.92 L24.00 4.77 L22.50 3.76 L21.00 4.48 L19.50 3.94 L18.00 4.91 L16.50 4.37 L15.00 3.89 L13.50 5.27 L12.00 4.16 L10.50 4.87 L9.00 5.10 L7.50 4.54 L6.00 4.62 L4.50 4.09 L3.00 4.82 L1.50 4.97 L0.00 4.18Z' fill='black'/%3E%3C/svg%3E") 0 50%/40px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='6' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M0.00 1.22 L1.50 0.94 L3.00 1.74 L4.50 0.82 L6.00 1.56 L7.50 1.29 L9.00 0.79 L10.50 1.51 L12.00 0.76 L13.50 1.39 L15.00 0.81 L16.50 0.85 L18.00 1.38 L19.50 2.02 L21.00 0.90 L22.50 1.06 L24.00 1.70 L25.50 2.22 L27.00 1.62 L28.50 1.33 L30.00 2.26 L31.50 0.77 L33.00 2.07 L34.50 1.16 L36.00 0.93 L37.50 0.89 L39.00 1.19 L40.50 2.01 L42.00 0.99 L43.50 1.63 L45.00 1.72 L46.50 1.30 L48.00 1.58 L49.50 0.80 L51.00 0.80 L52.50 1.03 L54.00 1.79 L55.50 1.38 L57.00 1.20 L58.50 1.64 L60.00 1.22 L60.00 4.18 L58.50 3.97 L57.00 4.44 L55.50 3.74 L54.00 4.77 L52.50 4.32 L51.00 4.16 L49.50 5.02 L48.00 5.29 L46.50 4.74 L45.00 4.82 L43.50 3.80 L42.00 4.76 L40.50 4.46 L39.00 5.21 L37.50 5.04 L36.00 4.43 L34.50 4.63 L33.00 4.65 L31.50 4.81 L30.00 4.20 L28.50 5.10 L27.00 4.62 L25.50 4.92 L24.00 4.77 L22.50 3.76 L21.00 4.48 L19.50 3.94 L18.00 4.91 L16.50 4.37 L15.00 3.89 L13.50 5.27 L12.00 4.16 L10.50 4.87 L9.00 5.10 L7.50 4.54 L6.00 4.62 L4.50 4.09 L3.00 4.82 L1.50 4.97 L0.00 4.18Z' fill='black'/%3E%3C/svg%3E") 0 50%/40px 100% repeat-x}
+.net-line.rd{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='6' viewBox='-10 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M7.06 2.78 L7.02 3.76 L6.25 4.06 L5.64 4.87 L4.25 4.34 L2.86 4.56 L2.18 3.73 L1.26 3.46 L1.50 2.92 L1.19 2.38 L1.94 1.97 L3.18 1.45 L4.25 1.17 L5.46 2.02 L6.24 2.04 L6.94 2.21ZM16.70 2.76 L16.90 3.64 L16.62 3.69 L15.75 4.05 L14.95 4.92 L14.10 3.80 L13.47 4.11 L13.18 3.68 L12.67 3.03 L13.31 2.70 L13.10 1.67 L14.14 2.05 L14.95 1.15 L15.71 1.65 L16.79 1.94 L17.25 2.53ZM30.26 2.72 L29.89 3.61 L29.55 4.29 L28.12 4.68 L26.40 4.07 L24.98 4.73 L23.33 4.14 L22.43 3.53 L21.99 3.15 L22.72 2.71 L23.69 2.03 L24.91 1.96 L26.40 1.57 L27.80 1.46 L28.98 2.02 L30.24 2.51Z' fill='black'/%3E%3C/svg%3E") 0 50%/40px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='6' viewBox='-10 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M7.06 2.78 L7.02 3.76 L6.25 4.06 L5.64 4.87 L4.25 4.34 L2.86 4.56 L2.18 3.73 L1.26 3.46 L1.50 2.92 L1.19 2.38 L1.94 1.97 L3.18 1.45 L4.25 1.17 L5.46 2.02 L6.24 2.04 L6.94 2.21ZM16.70 2.76 L16.90 3.64 L16.62 3.69 L15.75 4.05 L14.95 4.92 L14.10 3.80 L13.47 4.11 L13.18 3.68 L12.67 3.03 L13.31 2.70 L13.10 1.67 L14.14 2.05 L14.95 1.15 L15.71 1.65 L16.79 1.94 L17.25 2.53ZM30.26 2.72 L29.89 3.61 L29.55 4.29 L28.12 4.68 L26.40 4.07 L24.98 4.73 L23.33 4.14 L22.43 3.53 L21.99 3.15 L22.72 2.71 L23.69 2.03 L24.91 1.96 L26.40 1.57 L27.80 1.46 L28.98 2.02 L30.24 2.51Z' fill='black'/%3E%3C/svg%3E") 0 50%/40px 100% repeat-x}
 
 /* 6. Home: stack view --------------------------------------------------------- */
 .stack-sec { margin-top: 40px; }
@@ -306,7 +313,8 @@ html:has(.book-dialog[open]) { overflow: hidden; } /* the page behind stays stil
 .book-tools { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.6; } /* Tools I use: tool, then what for in gray */
 .book-yr ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .book-yr-label { font-variant-numeric: tabular-nums; }
-.book-name a:hover { color: var(--hot); text-decoration: underline; text-underline-offset: 3px; }
+.book-name a { text-decoration: underline transparent; text-underline-offset: 3px; }
+.book-name a:hover { color: var(--hot); text-decoration-color: currentColor; }
 .book-org { color: var(--mu); }
 .book-script { margin-top: 2px; font-family: var(--script-font); font-size: 15px; line-height: 2; }
 /* Phones and narrow tablets: one column, the whole book scrolls. */
