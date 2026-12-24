@@ -17,12 +17,14 @@
 
   // Highlight the section being read.
   const targets = sections.map((s) => document.getElementById(s.id)).filter(Boolean);
+  // The page scrolls inside its rounded sheet, not the browser window.
+  const scroller = document.querySelector("[data-detail-scroll]");
   let current = "";
   const update = () => {
-    const y = window.scrollY + 140;
+    const top = scroller.getBoundingClientRect().top;
     let id = targets[0] && targets[0].id;
-    targets.forEach((t) => { if (t.getBoundingClientRect().top + window.scrollY <= y) id = t.id; });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = targets[targets.length - 1].id;
+    targets.forEach((t) => { if (t.getBoundingClientRect().top - top <= 140) id = t.id; });
+    if (scroller.clientHeight + scroller.scrollTop >= scroller.scrollHeight - 4) id = targets[targets.length - 1].id;
     if (id === current) return;
     current = id;
     links.forEach((a) => {
@@ -31,8 +33,10 @@
       if (on && a.parentElement === tabs) a.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
   };
-  addEventListener("scroll", update, { passive: true });
+  scroller.addEventListener("scroll", update, { passive: true });
   update();
+  // Arrow keys, Page Down and the space bar scroll the sheet straight away.
+  if (!location.hash) scroller.focus({ preventScroll: true });
 
   // Close: leave in one step, back to the page the visitor opened this from, however many
   // sections or "next" pages they went through. `depth` is how many history steps away that

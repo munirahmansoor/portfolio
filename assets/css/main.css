@@ -323,6 +323,15 @@ html:has(.book-dialog[open]) { overflow: hidden; } /* the page behind stays stil
 }
 
 /* 8. Detail pages --------------------------------------------------------------- */
+/* The page sits on a rounded sheet with a margin around it, like a lightbox, and its
+   contents scroll inside the sheet. --sheet-gap is the margin; --frame is the colour around it. */
+:root { --sheet-gap: clamp(8px, 1.6vw, 30px); --frame: #F0EEE6; }
+[data-theme="dark"] { --frame: #0D0D0D; }
+html:has(body.detail), body.detail { height: 100%; overflow: hidden; }
+body.detail { background: var(--frame); }
+.detail-sheet { position: fixed; inset: var(--sheet-gap); overflow: hidden; border-radius: 16px; background: var(--bg); transform: translateZ(0); } /* transform: the bar, rail and buttons stay fixed to the sheet */
+.detail-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.detail-scroll:focus { outline: none; }
 .detail-bar { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 16px; padding: 20px var(--pad); pointer-events: none; }
 .detail-bar > * { pointer-events: auto; }
 .detail-actions { display: flex; gap: 10px; margin-left: auto; }
