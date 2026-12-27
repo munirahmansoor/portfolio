@@ -156,12 +156,21 @@ html:has(body:not(.detail)) { scroll-padding-bottom: 104px; }
 .leader-title { font-size: 18px; line-height: 1.35; }
 .leader-dots { flex: 1 1 24px; min-width: 24px; border-bottom: 1.5px dotted var(--line); transform: translateY(-4px); }
 .leader-meta { flex: none; font-family: var(--script-font); font-size: var(--script-size); color: var(--mu); }
+/* The straight line between details, e.g. "Installations | web story" (index rows and network cards) */
+.info-sep { display: inline-block; width: 0; height: 1em; margin: 0 .65em; border-left: 1.5px solid currentColor; vertical-align: -.15em; } /* a border, so it snaps to whole pixels and looks the same on every row */
 a.leader .leader-title { text-decoration: underline transparent; text-underline-offset: 4px; transition: color .15s, text-decoration-color .15s; }
 a.leader:hover .leader-title { color: var(--hot); text-decoration-color: currentColor; }
 .leader-by { font-family: var(--script-font); font-size: var(--script-size); color: var(--mu); }
 @media (max-width: 719px) {
   .leader { flex-direction: column; gap: 2px; }
   .leader-dots { display: none; }
+}
+/* Index view projects, grouped by type: the type in Biro Script on the left, its projects on the right. */
+.type-groups { display: flex; flex-direction: column; gap: 30px; }
+.type-group { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: start; }
+.type-label { margin: 0; padding-top: 2px; font-family: var(--script-font); font-size: var(--script-size); font-weight: 400; line-height: 1.35; color: var(--ink); }
+@media (max-width: 719px) {
+  .type-group { grid-template-columns: 1fr; gap: 6px; }
 }
 
 /* 5. Home: network ------------------------------------------------------------ */
@@ -189,10 +198,16 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration-color: current
 .mv { transition: left .45s var(--ease), top .45s var(--ease), width .45s var(--ease), opacity .2s, transform .45s var(--ease); }
 .net-node { display: block; z-index: 2; }
 .net-node .icon { display: block; position: absolute; inset: 8px; color: var(--ac); transition: transform .3s var(--ease), opacity .2s, color .15s; }
-.net-node .icon svg { display: block; overflow: visible; }
+/* Node and hub icons: the SVG files are used as a stencil filled with the text colour, so they turn
+   blue on hover and fade like the rest of the network. --glyph-size is the icon size, centred on the node. */
+:root { --glyph-size: 19.6px; } /* 30% smaller than the original 28px */
+.glyph { position: absolute; inset: 0; margin: auto; width: var(--glyph-size); height: var(--glyph-size); background-color: currentColor; -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; }
+.glyph-0 { --glyph: url("../img/projects.svg"); }
+.glyph-1 { --glyph: url("../img/dataviz.svg"); }
+.glyph-2 { --glyph: url("../img/writing.svg"); }
 .net-node .lbl, .net-hub .lbl { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 5px; text-align: center; font-family: var(--font); font-size: 14px; line-height: 18px; font-weight: 500; width: 138px; transition: opacity .2s, color .15s; pointer-events: none; }
 .net-node .lbl span, .net-hub .lbl { background: var(--bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 4px; border-radius: 6px; }
-.net-node .lbl { margin-top: -2px; }
+.net-node .lbl { margin-top: calc(-2px - (28px - var(--glyph-size)) / 2); } /* same gap under the icon at any --glyph-size */
 .net-node.is-hot { z-index: 5; }
 .net-node.is-hot .lbl { color: var(--hot); }
 .net-node.is-hot .icon { color: var(--red); transform: scale(1.15); }
@@ -201,12 +216,12 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration-color: current
 .net-node.is-hidden .lbl { opacity: 0; }
 .net-hub { z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ac); }
 /* Main nodes (Projects, Stories, Engagements…) turn red on hover, or when reached with the keyboard. */
-.net-hub svg { transition: color .15s, transform .25s var(--ease); }
-@media (hover: hover) { .net-hub:hover svg { color: var(--red); transform: scale(1.12); } }
-.net-hub:focus-visible svg { transform: scale(1.12); }
-.net-hub:focus-visible svg { color: var(--red); }
-.net-hub svg { position: absolute; inset: 8px; overflow: visible; }
-.net-hub .lbl { width: auto; white-space: nowrap; margin-top: -2px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.net-hub .glyph { transition: color .15s, transform .25s var(--ease), opacity .2s; }
+.net-hub.is-dim .glyph { opacity: .5; }
+@media (hover: hover) { .net-hub:hover .glyph { color: var(--red); transform: scale(1.12); } }
+.net-hub:focus-visible .glyph { transform: scale(1.12); }
+.net-hub:focus-visible .glyph { color: var(--red); }
+.net-hub .lbl { width: auto; white-space: nowrap; margin-top: calc(-2px - (28px - var(--glyph-size)) / 2); font-size: 16px; font-weight: 600; color: var(--ink); }
 .net-hub.is-type .lbl { font-size: 15px; }
 .net-hub.is-hidden { opacity: 0; pointer-events: none; }
 .net-me { position: absolute; z-index: 3; display: flex; align-items: center; transform: translate(-26.5px, -50%); color: var(--ink); } /* the portrait is centred where the lines meet */
@@ -224,7 +239,7 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration-color: current
 .net-card .pics { display: grid; gap: 3px; overflow: hidden; border-radius: 6px; }
 .net-card .pics img { width: 100%; object-fit: cover; }
 .net-card .title { display: block; padding-top: 12px; font-size: 18px; line-height: 1.25; font-weight: 500; letter-spacing: -.01em; }
-.net-card .sub { display: flex; gap: 8px; margin-top: 6px; font-size: 15px; }
+.net-card .sub { display: flex; flex-wrap: wrap; align-items: center; margin-top: 6px; font-family: var(--script-font); font-size: 16px; line-height: 1.4; } /* the details under the title, in Biro Script */
 .net-card .cta { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; border-radius: 6px; background: var(--ac); color: var(--on-ac); font-weight: 600; font-size: 16px; }
 .net-card .hello { padding: 4px; font-size: 16px; line-height: 1.5; }
 
@@ -351,7 +366,7 @@ body.detail { background: var(--frame); }
 .rail { position: fixed; top: 50%; transform: translateY(-50%); left: var(--pad); width: 150px; }
 .rail-title { font-size: 16px; color: var(--ink); margin-bottom: 8px; }
 .rail ul { list-style: none; margin: 0; padding: 0; }
-.rail a { display: block; padding: 4px 0 4px 12px; margin-left: -12px; border-left: 3px solid transparent; font-size: 16px; color: var(--mu); }
+.rail a { display: block; padding: 4px 0 4px 12px; margin-left: -12px; border-left: 2px solid transparent; font-size: 16px; color: var(--mu); }
 .rail a[aria-current="true"] { border-color: var(--ink); color: var(--ink); font-weight: 600; }
 .detail-main { padding: 96px var(--pad) 72px; }
 .detail-body { max-width: 760px; margin-inline: auto; display: flex; flex-direction: column; gap: 24px; }
@@ -364,7 +379,7 @@ body.detail { background: var(--frame); }
 .meta div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .meta dt { font-size: 15px; color: var(--mu); }
 .meta dd { margin: 0; font-size: 18px; }
-.pill-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 18px; margin-left: auto; border: 1.5px solid currentColor; border-radius: 6px; font-size: 17px; }
+.pill-link { display: inline-flex; align-items: center; min-height: 34px; padding: 2px 13px; margin-left: auto; border: 1.5px solid currentColor; border-radius: 6px; font-size: 15px; line-height: 1.2; } /* the live link / original article button */
 .intro { display: flex; flex-direction: column; gap: 20px; }
 .cover { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--sf); }
 .cover--wide { aspect-ratio: 3 / 2; }
@@ -425,6 +440,7 @@ body.detail { background: var(--frame); }
   /* Phones: a small close button fixed at the bottom centre. */
   .lb-close { position: fixed; z-index: 21; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); width: 44px; height: 44px; transform: translateX(-50%); border-radius: 6px; background: var(--bar); color: var(--on-bar); box-shadow: 0 6px 20px rgba(43, 43, 43, .28); }
   .lb-close:hover { background: var(--bar); color: var(--on-bar); }
-  .meta-row { gap: 12px 32px; }
+  .meta-row { flex-direction: column; align-items: flex-start; gap: 12px; } /* phones: details, then the button, stacked on the left */
+  .pill-link { margin-left: 0; }
   .gallery--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

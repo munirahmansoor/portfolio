@@ -66,27 +66,10 @@
     if (shown.getBoundingClientRect().top < 0) shown.scrollIntoView();
   });
 
-  /* ---------- Hand-drawn shapes (seeded, so every visit looks the same) ---------- */
-  const RNG = (q) => () => (q = (q * 16807) % 2147483647) / 2147483647;
-  const rough = (pts, sd, amt) => {
-    const r = RNG(sd), out = [];
-    pts.forEach(([x1, y1], i) => {
-      const [x2, y2] = pts[(i + 1) % pts.length], l = Math.hypot(x2 - x1, y2 - y1) || 1, m = Math.max(1, Math.round(l / 1.5));
-      for (let t = 0; t < m; t++) {
-        const f = t / m, j = (r() - 0.5) * amt;
-        out.push((x1 + (x2 - x1) * f - (y2 - y1) / l * j).toFixed(2) + " " + (y1 + (y2 - y1) * f + (x2 - x1) / l * j).toFixed(2));
-      }
-    });
-    return "M" + out.join("L") + "Z";
-  };
-  const blob = (sd) => { const r = RNG(sd); return rough(Array.from({ length: 36 }, (_, j) => { const a = j * 10 * Math.PI / 180, d = 12.9 + (r() - 0.5) * 1.6; return [14 + d * Math.cos(a), 14 + d * Math.sin(a)]; }), sd + 5, 2.2); };
-  const star = (sd, n = 12, inner = 9.3, outer = 13.6, jit = 1.8, amt = 1.7) => { const r = RNG(sd); return rough(Array.from({ length: n * 2 }, (_, j) => { const d = (j % 2 ? inner : outer) + (r() - 0.5) * jit, a = (j * 180 / n - 90 + (r() - 0.5) * 6) * Math.PI / 180; return [14 + d * Math.cos(a), 14 + d * Math.sin(a)]; }), sd + 3, amt); };
-  const wob = (pts, sd) => { const r = RNG(sd); return rough(pts.map(([x, y]) => [x + (r() - 0.5) * 1.2, y + (r() - 0.5) * 1.2]), sd + 7, 2.1); };
-  const SQUARE = [[2.5, 2.5], [25.5, 2.5], [25.5, 25.5], [2.5, 25.5]], TRI = [[14, 1.5], [27, 25.5], [1, 25.5]];
-  const HUB_SHAPE = [star(21), wob(SQUARE, 31), wob(TRI, 41)];
-  // Items use the same shape as their group (star, square or triangle), each drawn slightly differently.
-  const itemShape = (g, i) => (g === 0 ? star(101 + i * 7) : wob(g === 1 ? SQUARE : TRI, 201 + i * 7));
-  const svgShape = (d, size = 28) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 28 28"><path d="${d}" fill="currentColor"/></svg>`;
+  /* ---------- Icons ---------- */
+  // Every node and hub uses its group's icon: src/assets/img/projects.svg, dataviz.svg and writing.svg
+  // (set in main.css). Project types (Stories, Engagements…) use the projects icon.
+  const glyph = (g) => `<span class="glyph glyph-${g}" aria-hidden="true"></span>`;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   /* ---------- Model ---------- */
@@ -126,7 +109,7 @@
   }, { passive: true });
 
   const makeNode = (it) => {
-    const a = el("a", "net-node mv", `<span class="icon">${svgShape(itemShape(it.g, it.i))}</span><span class="lbl"><span>${esc(it.label)}</span></span>`);
+    const a = el("a", "net-node mv", `<span class="icon">${glyph(it.g)}</span><span class="lbl"><span>${esc(it.label)}</span></span>`);
     a.href = it.url;
     const groupWord = GROUPS[it.g].name;
     a.setAttribute("aria-label", (it.label !== it.title ? it.label + ": " + it.title : it.title) + ", " + (it.g === 0 ? it.type : groupWord));
@@ -134,19 +117,19 @@
     it.el = a;
     return a;
   };
-  const makeHub = (cls, d, name, key) => {
-    const b = el("button", "net-hub mv " + cls, svgShape(d) + `<span class="lbl">${esc(name)}</span>`);
+  const makeHub = (cls, g, name, key) => {
+    const b = el("button", "net-hub mv " + cls, glyph(g) + `<span class="lbl">${esc(name)}</span>`);
     b.type = "button";
     b.dataset.key = key;
     return b;
   };
   // DOM order = keyboard order: each group, then its types and items.
   GROUPS.forEach((G) => {
-    G.el = makeHub("", HUB_SHAPE[G.g], G.name, "g" + G.g);
+    G.el = makeHub("", G.g, G.name, "g" + G.g);
     stage.appendChild(G.el);
     if (G.g === 0) {
       TYPES.forEach((t) => {
-        t.el = makeHub("is-type", star(51 + t.i * 10), t.name, "t" + t.i);
+        t.el = makeHub("is-type", 0, t.name, "t" + t.i);
         stage.appendChild(t.el);
         items.filter((it) => it.kind === t.i).forEach((it) => stage.appendChild(makeNode(it)));
       });
@@ -236,12 +219,19 @@
     const hit = items.find((it) => it.id === over);
     const hotType = hit && hit.kind >= 0 ? hit.kind : (/^t\d$/.test(over) ? +over[1] : -1);
     const hotGroup = hit ? hit.g : hotType >= 0 ? 0 : (/^g\d$/.test(over) ? +over[1] : -1);
+    // While something is hovered or focused, everything not connected to it fades to 50%:
+    // nodes, hubs and the lines leading to them. The portrait connects to everything, so it fades nothing.
+    const active = !!over && over !== "me";
+    const linkedGroup = (g) => !active || hotGroup === g;
+    const linkedType = (t) => !active || (hit ? hit.kind === t : hotType >= 0 ? hotType === t : hotGroup === 0);
+    const linkedItem = (it) => !active || (hit ? hit === it : hotType >= 0 ? it.kind === hotType : it.g === hotGroup);
     const M = drift(L.me, 40, 4);
     place(me, M[0], M[1]);
     GROUPS.forEach((G) => {
       const [x, y] = (G.xy = drift(G.pos, G.g, 10));
       place(G.el, x, y);
-      setLine(G.line, M[0], M[1], x, y, hotGroup === G.g, 1);
+      setLine(G.line, M[0], M[1], x, y, hotGroup === G.g, linkedGroup(G.g) ? 1 : 0.5);
+      G.el.classList.toggle("is-dim", !linkedGroup(G.g));
       G.el.setAttribute("aria-expanded", String(open.has("g" + G.g)));
       G.el.setAttribute("aria-label", G.name + ", " + items.filter((it) => it.g === G.g).length + " items");
     });
@@ -256,7 +246,8 @@
       t.el.setAttribute("aria-hidden", String(!projectsOpen));
       t.el.setAttribute("aria-expanded", String(open.has("t" + t.i)));
       t.el.setAttribute("aria-label", t.name + ", project type, " + items.filter((it) => it.kind === t.i).length + " projects");
-      setLine(t.line, P[0], P[1], x, y, hotType === t.i || over === "g0", projectsOpen ? (hit && hotType !== t.i ? 0.5 : 1) : 0);
+      setLine(t.line, P[0], P[1], x, y, hotType === t.i || over === "g0", projectsOpen ? (linkedType(t.i) ? 1 : 0.5) : 0);
+      t.el.classList.toggle("is-dim", !linkedType(t.i));
     });
     items.forEach((it) => {
       const parent = it.kind >= 0 ? TYPES[it.kind] : GROUPS[it.g];
@@ -269,13 +260,13 @@
       place(it.el, x, y);
       const hot = over === it.id;
       it.el.classList.toggle("is-hot", hot);
-      it.el.classList.toggle("is-dim", !!hit && !hot);
+      it.el.classList.toggle("is-dim", !linkedItem(it));
       it.el.classList.toggle("is-hidden", !shown);
       it.el.querySelector(".icon").style.transform = shown ? "" : "scale(.5)";
       it.el.style.opacity = live ? 1 : 0;
       it.el.tabIndex = shown ? 0 : -1;
       it.el.setAttribute("aria-hidden", String(!shown));
-      setLine(it.line, hx, hy, x, y, hot || over === (it.kind >= 0 ? "t" + it.kind : "g" + it.g), live ? (hit && !hot ? 0.5 : 1) : 0);
+      setLine(it.line, hx, hy, x, y, hot || over === (it.kind >= 0 ? "t" + it.kind : "g" + it.g), live ? (linkedItem(it) ? 1 : 0.5) : 0);
     });
     const at = items.find((it) => it.id === (L === LAYOUT.tablet ? HINT_AT.tablet : HINT_AT.desktop)) || items[0];
     if (at) place(hint, at.xy[0], at.xy[1]);
@@ -303,7 +294,7 @@
       const it = items.find((i) => i.id === key);
       html = `<img src="${esc(it.cover)}" alt="" style="height:165px;width:100%;object-fit:cover;border-radius:6px">
         <span class="title">${esc(it.g === 1 ? it.short : it.title)}</span>
-        <span class="sub"><span>${esc(GROUPS[it.g].name)}</span><span aria-hidden="true">•</span><span>${esc(it.sub || "")}</span></span>
+        <span class="sub">${(it.g === 0 ? it.info : [GROUPS[it.g].name, it.sub]).filter(Boolean).map((s) => `<span>${esc(s)}</span>`).join(`<span class="info-sep"><span class="visually-hidden">, </span></span>`)}</span>
         ${touch() ? `<a class="cta" href="${esc(it.url)}">${CTA[it.g]}</a>` : ""}`;
       [x, y] = it.xy; r = it.r; h = touch() ? 324 : 268;
     }
