@@ -44,7 +44,7 @@
 :root {
   --bg: #FDFDFD; --card: #F0EEE6; --sf: #EEEEEE; --sf2: #E3E3E3;
   --ink: #2B2B2B; --mu: #616161; --line: #D3D3D3; --dot: #8C8C8C; --net: #555555;
-  --ac: #505050; --on-ac: #FFFFFF; --hot: #1b2fc8; --red: #1d32d0; --hint: #737373; --focus: #c4b03f;
+  --ac: #505050; --on-ac: #FFFFFF; --hot: #1b2fc8; --red: #1d32d0; --hint: #737373; --focus: #e0478a;
   --fill: #2B2B2B; --on-fill: #FFFFFF; --bar: #2B2B2B; --on-bar: #FFFFFF;
   --veil: rgba(253, 253, 253, 0.78);
   --shadow: 0 1px 2px rgba(43, 43, 43, .12), 0 4px 10px rgba(43, 43, 43, .22);
@@ -57,7 +57,7 @@
 [data-theme="dark"] {
   --bg: #181818; --card: #2E2E2E; --sf: #282828; --sf2: #3B3B3B;
   --ink: #EFEFEF; --mu: #B7B7B7; --line: #4B4B4B; --dot: #828282; --net: #ABABAB;
-  --ac: #BEBEBE; --on-ac: #1B1B1B; --hot: #6fa6ff; --red: #4d77ff; --hint: #9A9A9A; --focus: #feffa6;
+  --ac: #BEBEBE; --on-ac: #1B1B1B; --hot: #6fa6ff; --red: #4d77ff; --hint: #9A9A9A; --focus: #de74a2;
   --fill: #EFEFEF; --on-fill: #2B2B2B; --bar: #3C3C3C; --on-bar: #FFFFFF;
   --veil: rgba(24, 24, 24, 0.82);
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 16px rgba(0, 0, 0, .4);
@@ -166,11 +166,20 @@ a.leader:hover .leader-title { color: var(--hot); text-decoration-color: current
   .leader-dots { display: none; }
 }
 /* Index view projects, grouped by type: the type in Biro Script on the left, its projects on the right. */
-.type-groups { display: flex; flex-direction: column; gap: 30px; }
-.type-group { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: start; }
-.type-label { margin: 0; padding-top: 2px; font-family: var(--script-font); font-size: var(--script-size); font-weight: 400; line-height: 1.35; color: var(--ink); }
+/* Dotted rules: a full-width one above each type, and one between its projects (from the title column).
+   --rule is the line style used for both. */
+.type-groups { --rule: 1px dotted var(--dot); }
+.type-group { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: start; border-top: var(--rule); }
+.type-label { margin: 0; padding-top: 12px; font-family: var(--script-font); font-size: var(--script-size); font-weight: 400; line-height: 1.35; color: var(--ink); }
+.type-group .leader-list { gap: 0; }
+.type-group .leader-list li + li { border-top: var(--rule); }
+.type-group .leader { padding-block: 10px; }
+.type-group .leader-dots { display: none; }
+.type-group .leader-meta { margin-left: auto; padding-left: 24px; }
 @media (max-width: 719px) {
-  .type-group { grid-template-columns: 1fr; gap: 6px; }
+  .type-group { grid-template-columns: 1fr; }
+  .type-label { padding-top: 14px; }
+  .type-group .leader-meta { margin-left: 0; padding-left: 0; }
 }
 
 /* 5. Home: network ------------------------------------------------------------ */
@@ -364,10 +373,14 @@ body.detail { background: var(--frame); }
 .lb-word { display: none; }
 .section-tabs { display: none; }
 .rail { position: fixed; top: 50%; transform: translateY(-50%); left: var(--pad); width: 150px; }
-.rail-title { font-size: 16px; color: var(--ink); margin-bottom: 8px; }
+.rail-title { font-size: 15px; color: var(--mu); margin-bottom: 8px; } /* same as the "role" and "format" labels (.meta dt) */
 .rail ul { list-style: none; margin: 0; padding: 0; }
-.rail a { display: block; padding: 4px 0 4px 12px; margin-left: -12px; border-left: 2px solid transparent; font-size: 16px; color: var(--mu); }
-.rail a[aria-current="true"] { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.rail a { position: relative; display: block; padding: 4px 0 4px 12px; margin-left: -12px; font-size: 16px; color: var(--mu); }
+/* The current section's marker: a short line with rounded ends beside the link text.
+   Its thickness is width, its length is height. */
+.rail a::before { content: ""; position: absolute; left: 0; top: 50%; width: 3px; height: 22px; border-radius: 3px; background: var(--ink); opacity: 0; transform: translateY(-50%) scaleY(.4); transition: opacity .2s, transform .25s var(--ease); }
+.rail a[aria-current="true"] { color: var(--ink); font-weight: 600; }
+.rail a[aria-current="true"]::before { opacity: 1; transform: translateY(-50%); }
 .detail-main { padding: 96px var(--pad) 72px; }
 .detail-body { max-width: 760px; margin-inline: auto; display: flex; flex-direction: column; gap: 24px; }
 .detail-head { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 96px; }
