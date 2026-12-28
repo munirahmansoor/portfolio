@@ -9,18 +9,21 @@
   (function () {
     var root = document.documentElement, site = null;
     try { if (parent !== window) site = parent.document.documentElement; } catch (e) {}
+    // The note has a light and a dark drawing; only the one for the current theme is loaded.
+    var setNote = window.heroSetNote = function () {
+      var note = document.querySelector(".hero__note");
+      if (note) note.src = "assets/" + (root.dataset.theme === "dark" ? "intro-dark.svg" : "intro.svg");
+    };
     if (!site) return;
-    var sync = function () { root.dataset.theme = site.dataset.theme || "light"; };
+    var sync = function () { root.dataset.theme = site.dataset.theme || "light"; setNote(); };
     sync();
     new MutationObserver(sync).observe(site, { attributes: true, attributeFilter: ["data-theme"] });
   })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@1,400&family=Farsan&family=Gamja+Flower&family=News+Cycle&family=Space+Mono:wght@700&display=swap">
 <link rel="stylesheet" href="hero.css">
 <style>
   /* Site font and colours: an iframe can't inherit them, so keep these in step with main.css */
+  @font-face { font-family: "Biro Script"; font-weight: 400; font-display: swap; size-adjust: 120%; src: url("../fonts/Biro_Script_reduced.ttf") format("truetype"); }
   @font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
   @font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
   @font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
@@ -43,20 +46,21 @@
 <section class="hero" aria-label="Introduction">
   <div class="hero__art">
     <!-- The intro text is the hidden <h1> on the home page itself (src/index.njk). -->
-    <img class="hero__note" src="assets/intro.svg" alt="" width="701" height="487">
+    <!-- The note: intro.svg, or intro-dark.svg in dark mode (picked by the script in <head>). -->
+    <img class="hero__note" alt="" width="701" height="487">
+    <script>heroSetNote();</script>
+    <noscript><img class="hero__note" src="assets/intro.svg" alt="" width="701" height="487"></noscript>
 
-    <img class="hero__globe" src="assets/globe.svg" alt="" width="206" height="186">
-    <img class="hero__globe hero__line hero__line--light" src="assets/hello-line.svg" alt="" width="206" height="186">
-    <img class="hero__globe hero__line hero__line--dark" src="assets/hello-line-dark.svg" alt="" width="206" height="186">
-
-    <span class="hello" aria-hidden="true">
-      <span class="hello__word" style="--i:0; font-family:'Schibsted Grotesk', sans-serif; font-weight:700; --s:1">Hello!</span>
-      <span class="hello__word" style="--i:1; font-family:'Farsan', sans-serif; font-weight:400; --s:1.4">Hello!</span>
-      <span class="hello__word" style="--i:2; font-family:'Space Mono', monospace; font-weight:700; --s:.92">Hello!</span>
-      <span class="hello__word" style="--i:3; font-family:'Gamja Flower', cursive; font-weight:400; --s:1.25">Hello!</span>
-      <span class="hello__word" style="--i:4; font-family:'News Cycle', sans-serif; font-weight:400; --s:1.2">Hello!</span>
-      <span class="hello__word" style="--i:5; font-family:'DM Mono', monospace; font-weight:400; font-style:italic; --s:0.95">Hello!</span>
-    </span>
+    <!-- Portrait saying hello. Drawn from new-me.svg (kept in image-originals/hero):
+         the head is its own file so it can turn towards the pointer (hero.js);
+         the speech line is drawn here so it takes the theme's ink colour. -->
+    <div class="me" aria-hidden="true">
+      <img class="me__head" src="assets/me-head.svg" alt="" width="112" height="137">
+      <svg class="me__line" viewBox="0 0 212 153" focusable="false"><path d="M119.608 81.9227C133.941 82.8075 162.608 76.4618 162.608 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <!-- "Hello!" types itself out, pauses, deletes and starts again (hero.js).
+           The hidden copy keeps the space for the whole word, so the pill never changes size. -->
+      <span class="hello"><span class="hello__type"><span class="hello__sizer">Hello!</span><span class="hello__typed" data-type="Hello!">Hello!</span></span></span>
+    </div>
 
     <!-- Tablet and desktop: the hand is a button. Hover, focus or tap plays it. -->
     <button type="button" class="hand" aria-pressed="false"

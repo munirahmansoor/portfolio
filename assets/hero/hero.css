@@ -47,52 +47,75 @@
 .hero__art img { display: block; height: auto; }
 
 .hero__note  { position: absolute; left: 10.8%; top: 13.6%; width: 71%; }
-.hero__globe { position: absolute; left: 0;     top: 2.5%;  width: 20.9%; }
+/* --- Portrait saying hello (new-me.svg, 212 x 153) ------------------------
+   --me is its width as a % of the art; --me-x and --me-y move it (as % of the art's width).
+   It sits on the note's top-left corner, overlapping it slightly.
+   Everything inside is placed in the SVG's own units (x / 212, y / 153), so it all stays lined up. */
+.hero__art { --me: 21; --me-x: 7.8; --me-y: 6.3; }
+.me {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--me-x) * 1%);
+  top: calc(var(--me-y) * 1cqw);
+  width: calc(var(--me) * 1%);
+  aspect-ratio: 212 / 153;
+  color: var(--hero-ink);
+  pointer-events: none;
+}
+.me__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
-/* Globe size: scale(.8) is 80%. The shift keeps the dotted line ending on Southeast Asia. */
-.hero__globe:not(.hero__line) { transform-origin: 0 0; transform: translate(2.5%, 10.9%) scale(.8); }
+/* The head looks towards the mouse like the network view's portrait (hero.js sets its transform). */
+.me__head {
+  position: absolute;
+  left: 0;
+  top: 11.11%;               /* 17 / 153 */
+  width: 52.83%;             /* 112 / 212 */
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
 
-/* The dotted line from the globe: a dark and a light copy, swapped by theme */
-.hero__art .hero__line--dark { display: none; }
-[data-theme="dark"] .hero__art .hero__line--light { display: none; }
-[data-theme="dark"] .hero__art .hero__line--dark { display: block; }
-
-/* --- "Hello!" pill: six fonts, one every 1.8s ------------------------------ */
+/* --- "Hello!" pill: typed in Biro Script, on a loop (hero.js) ----------------
+   Sits where the pill is in new-me.svg: centred on x 163, bottom at y 37. */
 .hello {
   position: absolute;
-  left: 20.6%;
-  top: 4.7%;
-  transform: translateY(-50%);
+  left: 76.93%;  /* 163.1 / 212 */
+  top: 24.18%;   /* 37 / 153 */
+  transform: translate(-50%, -100%);
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  height: clamp(28px, 3.8cqw, 50px);
-  min-width: clamp(64px, 9cqw, 120px);
-  padding: 0 clamp(10px, 1.5cqw, 20px);
-  border-radius: 6px;
+  height: max(24px, calc(var(--me) * 37 / 212 * 1cqw));
+  width: max(60px, calc(var(--me) * 97 / 212 * 1cqw));
+  padding: 0;
+  border-radius: 999px;
   background: var(--hero-fill);
   color: var(--hero-on-fill);
   overflow: hidden;
 }
 
-.hello__word {
-  grid-area: 1 / 1;
-  white-space: nowrap;
+.hello__type {
+  display: grid;
+  font-family: 'Biro Script', 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: max(16px, var(--me) * .1cqw); /* scales with the pill */
   line-height: 1;
-  font-size: clamp(15px, calc(2.3cqw * var(--s, 1)), calc(30px * var(--s, 1)));
-  opacity: 0;
-  animation: hello-swap 10.8s cubic-bezier(.22, 1, .36, 1) infinite;
-  animation-delay: calc(var(--i) * 1.8s);
+  white-space: nowrap;
 }
-.hello__word:first-child { opacity: 1; }
+.hello__sizer, .hello__typed { grid-area: 1 / 1; }
+.hello__sizer { visibility: hidden; }
+.hello__typed { justify-self: start; }
 
-@keyframes hello-swap {
-  0%     { transform: translateY(80%);  opacity: 0; }
-  2.6%   { transform: none;             opacity: 1; }
-  14.2%  { transform: none;             opacity: 1; }
-  16.67% { transform: translateY(-80%); opacity: 0; }
-  100%   { transform: translateY(-80%); opacity: 0; }
+/* The caret: shown while typing, blinks while the word rests */
+.hello__typed::after {
+  content: "";
+  display: inline-block;
+  width: 1.5px;
+  height: .95em;
+  margin-left: 1px;
+  vertical-align: -.1em;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
 }
+.hello__typed.is-typing::after { animation: none; }
+@keyframes caret { 50% { opacity: 0; } }
 
 /* --- The writing hand ------------------------------------------------------ */
 .hand {
@@ -101,6 +124,10 @@
   top: 57%;
   width: 42%;
   height: 43%;
+  /* 10% smaller, shrinking towards the pencil tip so it still writes on the note.
+     Scaling the whole button keeps the words' paths lined up with the tip. */
+  transform: scale(.9);
+  transform-origin: 13.5% 47%;
   padding: 0;
   border: 0;
   background: none;
@@ -126,10 +153,10 @@
   left: var(--x);
   top: var(--y);
   white-space: nowrap;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: 'Biro Script', 'Schibsted Grotesk', system-ui, sans-serif;
   font-size: max(12px, 1.6cqw);
   line-height: 1;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--hero-ink);
   opacity: 0;
   transform: translate(-50%, -50%) rotate(var(--r));
@@ -188,7 +215,7 @@
 }
 .hero__pause:focus-visible { outline: 3px solid var(--hero-focus); outline-offset: 3px; }
 
-.hero.is-paused .hello__word,
+.hero.is-paused .hello__typed::after,
 .hero.is-paused .hand__img,
 .hero.is-paused .hand__w {
   animation-play-state: paused !important;
@@ -200,8 +227,7 @@
 
   .hero__art   { width: 100%; aspect-ratio: 350 / 335; }
   .hero__note  { left: 0;    top: 16.1%; width: 100%; }
-  .hero__globe { left: -2%;  top: 0;     width: 22%; }
-  .hello       { left: 19.7%; top: 1.6%; }
+  .hero__art   { --me: 24; --me-x: 2.3; --me-y: 11.3; }
 
   .hand { display: none; }
   .hero__art .hand-still {
@@ -210,6 +236,8 @@
     left: 68%;
     top: 70.7%;
     width: 34%;
+    transform: scale(.9); /* 10% smaller, towards the pencil tip */
+    transform-origin: 14% 40%;
     padding: 0;
     border: 0;
     background: none;
@@ -220,8 +248,7 @@
 
 /* --- Reduced motion: everything still, words shown in place ---------------- */
 @media (prefers-reduced-motion: reduce) {
-  .hello__word { animation: none; }
-  .hello__word:not(:first-child) { visibility: hidden; }
+  .hello__typed::after { display: none; } /* the word just shows, with no caret */
   .hand:hover .hand__img,
   .hand:focus-visible .hand__img,
   .hand.is-on .hand__img { animation: none; }
