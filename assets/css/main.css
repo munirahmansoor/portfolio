@@ -122,6 +122,9 @@ html:has(body:not(.detail)) { scroll-padding-bottom: 104px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 14px; }
 .footer-links a, .footer-links .link-btn { display: inline-flex; align-items: center; min-height: 32px; color: var(--mu); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .footer-links a:hover, .footer-links .link-btn:hover { color: var(--hot); }
+/* The small footer in use now: the AI disclaimer link, centred, 12px. */
+.site-foot { display: flex; justify-content: center; padding-block: 24px 32px; font-size: 12px; }
+.site-foot .link-btn { min-height: 32px; color: var(--mu); text-decoration-thickness: 1px; }
 @media (min-width: 744px) {
   .site-footer { flex-direction: row; justify-content: space-between; align-items: flex-end; align-items: last baseline; }
   .footer-links { flex: none; }
