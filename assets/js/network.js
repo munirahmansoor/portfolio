@@ -1,5 +1,5 @@
-/* Home page: the hand-drawn network of projects, charts and writings, the Network/Stack
-   switch, and the chart preview in the stack view.
+/* Home page: the hand-drawn network of projects, charts and writings, and the Network/Stack
+   switch.
 
    Data comes from the Markdown files (see #network-data). Each item can set
    `network: { x, y, tablet_x, tablet_y }` in its front matter to place it by hand;
@@ -12,21 +12,6 @@
   const toggle = document.querySelector("[data-view-toggle]");
   const body = document.body;
 
-  /* ---------- Stack view: chart preview follows hover / focus ---------- */
-  const dv = document.querySelector("[data-dv]");
-  if (dv) {
-    const imgs = [...dv.querySelectorAll("[data-dv-img]")];
-    const stageLink = dv.querySelector(".dv-stage");
-    const items = [...dv.querySelectorAll("[data-dv-item]")];
-    const show = (i) => {
-      imgs.forEach((im, j) => im.classList.toggle("is-off", j !== i));
-      items.forEach((a, j) => a.dataset.on = String(j === i));
-      stageLink.href = items[i].href;
-    };
-    items.forEach((a, i) => { a.addEventListener("mouseenter", () => show(i)); a.addEventListener("focus", () => show(i)); });
-    show(0);
-  }
-
   if (!section) return;
   const data = JSON.parse(document.getElementById("network-data").textContent);
   const LAYOUT = JSON.parse(document.getElementById("network-layout").textContent);
@@ -38,11 +23,12 @@
   let view = "network";
   try { view = localStorage.getItem("homeView") || "network"; } catch (e) {}
   // Links from other pages ask for a view with /?view=network or /?view=stack.
-  const asked = new URLSearchParams(location.search).get("view");
+  const params = new URLSearchParams(location.search), asked = params.get("view");
   if (asked === "network" || asked === "stack") {
     view = asked;
     try { localStorage.setItem("homeView", view); } catch (e) {}
-    history.replaceState(history.state, "", location.pathname + location.hash);
+    params.delete("view"); // keep any others, e.g. ?show= for the index filter (index.js)
+    history.replaceState(history.state, "", location.pathname + (params.size ? "?" + params : "") + location.hash);
   }
   const wideEnough = () => innerWidth >= 744;
   const applyView = () => {
